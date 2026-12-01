@@ -18,7 +18,7 @@ In the tables, a number is how many checks exist; **not tested** means there is 
 
 ## Overview
 
-305 checks in total.
+320 checks in total.
 
 ### Sources
 
@@ -54,10 +54,10 @@ In the tables, a number is how many checks exist; **not tested** means there is 
 |---|---|---|---|---|---|---|
 | [NTFS](#ntfs) | not tested | not tested | not tested | 6 | not tested | not tested |
 | [FAT32](#fat32) | not tested | not tested | not tested | 2 | not tested | not tested |
-| [FAT16](#fat16) | not tested | not tested | not tested | 3 | not tested | not tested |
+| [FAT16](#fat16) | not tested | not tested | not tested | 4 | not tested | not tested |
 | [FAT12](#fat12) | not tested | not tested | not tested | 2 | not tested | not tested |
-| [exFAT](#exfat) | not tested | not tested | not tested | 4 | not tested | not tested |
-| [ext2/3/4](#ext234) | not tested | not tested | not tested | not tested | not tested | not tested |
+| [exFAT](#exfat) | not tested | not tested | not tested | 6 | not tested | not tested |
+| [ext2/3/4](#ext234) | not tested | not tested | not tested | 3 | 1 | not tested |
 | [F2FS](#f2fs) | not tested | not tested | not tested | not tested | not tested | not tested |
 | [HFS+](#hfs) | not tested | not tested | not tested | 1 | not tested | not tested |
 | [APFS](#apfs) | not tested | not tested | not tested | 1 | not tested | not tested |
@@ -84,12 +84,13 @@ In the tables, a number is how many checks exist; **not tested** means there is 
 | [SQLite WAL](#sqlite-wal) | not tested | not tested | not tested | not tested | not tested | not tested |
 | [SQLite rollback journal](#sqlite-rollback-journal) | not tested | 1 | not tested | not tested | not tested | not tested |
 | [Realm database](#realm-database) | 2 | 1 | 1 | 7 | 1 | 1 |
+| [ESE database](#ese-database) | 2 | 1 | 1 | 1 | not tested | 1 |
 | [LevelDB](#leveldb) | 2 | 1 | 1 | 4 | 4 | 1 |
 | [Chromium Disk Cache](#chromium-disk-cache) | 2 | 1 | 1 | 6 | 8 | 1 |
 | [MMKV](#mmkv) | 2 | 1 | 1 | 1 | not tested | 1 |
-| [Property list (plist)](#property-list-plist) | 2 | 1 | 1 | 1 | not tested | 1 |
+| [Property list (plist)](#property-list-plist) | 2 | 1 | 1 | 2 | not tested | 1 |
 | [Core Data optimized model (.omo)](#core-data-optimized-model-omo) | 1 | 1 | 1 | 1 | not tested | 1 |
-| [Android Binary XML (ABX)](#android-binary-xml-abx) | 2 | 1 | 1 | 1 | not tested | 1 |
+| [Android Binary XML (ABX)](#android-binary-xml-abx) | 2 | 1 | 1 | 2 | not tested | 1 |
 | [SEGB](#segb) | 2 | 1 | 1 | 1 | not tested | 1 |
 | [XML](#xml) | 2 | 1 | 1 | 1 | not tested | 1 |
 | [JSON](#json) | 2 | 1 | 1 | 1 | not tested | 1 |
@@ -324,7 +325,7 @@ No forensic checks.
 #### NTFS
 
 - **Known-output Verification** — raw_ntfs.img.gz's 475 live files must all read back to their committed reference hashes ([test_raw_image_vfs.py](../../crush/tests/test_raw_image_vfs.py), `test_single_volume_content_matches`)
-- **Known-output Verification** — Two deliberately deleted NTFS test files must recover to their pre-computed reference hashes ([test_raw_image_vfs.py](../../crush/tests/test_raw_image_vfs.py), `test_ntfs_recovers_known_deleted_files`)
+- **Known-output Verification** — Of two deliberately deleted NTFS test files, the resident one must recover to its reference hash, and the one whose clusters another deleted record also claims must be listed and refuse to read with the reason ([test_raw_image_vfs.py](../../crush/tests/test_raw_image_vfs.py), `test_ntfs_deleted_files_recover_or_say_why`)
 - **Known-output Verification** — Every alternate data stream of raw_ntfs_streams.img.gz that stores data must be listed beside its file and read back to The Sleuth Kit's reference hash ([test_raw_image_vfs.py](../../crush/tests/test_raw_image_vfs.py), `test_every_stream_matches_the_sleuth_kit`)
 - **Known-output Verification** — Every file of raw_ntfs_windows.img.gz that Windows hashed and the reader decodes (sparse, NTFS-compressed, overlay-compressed with XPRESS) must read back to the SHA-256 Windows itself reported ([test_raw_image_vfs.py](../../crush/tests/test_raw_image_vfs.py), `test_content_matches_what_windows_hashed`)
 - **Known-output Verification** — The three online-only cloud placeholders of raw_ntfs_windows.img.gz, which Windows itself refused to read, must be listed at their recorded size and refuse to read with the reason, never read back as zeros ([test_raw_image_vfs.py](../../crush/tests/test_raw_image_vfs.py), `test_cloud_placeholders_are_listed_and_say_why_they_cannot_be_read`)
@@ -333,7 +334,7 @@ No forensic checks.
 
 #### FAT32
 
-- **Known-output Verification** — Three deliberately deleted FAT32 test files must recover content exactly, per reference hashes ([test_raw_image_vfs.py](../../crush/tests/test_raw_image_vfs.py), `test_fat32_recovers_content_with_first_character_lost`)
+- **Known-output Verification** — Three deliberately deleted FAT32 test files whose first cluster is ambiguous (zeroed high word on a volume with cluster numbers of 0x10000 or above) must be listed and refuse to read with the reason ([test_raw_image_vfs.py](../../crush/tests/test_raw_image_vfs.py), `test_fat32_deleted_files_with_an_ambiguous_first_cluster_are_refused`)
 - **Known-output Verification** — FAT32 entries show their stored date/time as stored, with no time zone ([test_stored_times.py](../../crush/tests/test_stored_times.py), `test_fat32`)
 - *Not tested:* Source Immutability, No Side Effects, Read-only Media, Completeness, Reproducibility
 
@@ -342,6 +343,7 @@ No forensic checks.
 - **Known-output Verification** — Every file on a FAT16 and a TFAT16 volume reads back at its path with the bytes hashed from the mounted volume ([test_raw_image_fat.py](../../crush/tests/test_raw_image_fat.py), `test_fat16_every_listed_file_reads_back_as_written`)
 - **Known-output Verification** — Three deliberately deleted files on a FAT16 and a TFAT16 volume must recover content exactly, per reference hashes ([test_raw_image_fat.py](../../crush/tests/test_raw_image_fat.py), `test_fat16_deleted_files_are_recovered`)
 - **Known-output Verification** — The folder a TFAT16 volume keeps its files under is shown as stored, with every file under it ([test_raw_image_fat.py](../../crush/tests/test_raw_image_fat.py), `test_transaction_safe_volume_keeps_its_files_under_one_root_folder`)
+- **Known-output Verification** — A recoverable deleted FAT16 file says its content is a candidate and that its layout is assumed, not that its content is intact ([test_raw_image_reader_notes.py](../../crush/tests/test_raw_image_reader_notes.py), `test_fat_recovery_is_marked_unverified`)
 - *Not tested:* Source Immutability, No Side Effects, Read-only Media, Completeness, Reproducibility
 
 #### FAT12
@@ -352,6 +354,8 @@ No forensic checks.
 
 #### exFAT
 
+- **Known-output Verification** — An exFAT entry set in an allocated cluster no live folder reaches is listed in $Orphaned, not as deleted, with the content its clusters hold and marked unverified ([test_raw_image_reader_notes.py](../../crush/tests/test_raw_image_reader_notes.py), `test_exfat_orphan_entry_is_listed_in_orphaned`)
+- **Known-output Verification** — An exFAT file whose ValidDataLength is below its size reads its clusters up to ValidDataLength and zeros after, and says so on the file ([test_raw_image_reader_notes.py](../../crush/tests/test_raw_image_reader_notes.py), `test_exfat_past_valid_data_is_on_the_file`)
 - **Known-output Verification** — An empty exFAT file must read as no bytes, never as a cluster of other data from the volume ([test_raw_image_vfs.py](../../crush/tests/test_raw_image_vfs.py), `test_empty_exfat_file_reads_as_no_bytes`)
 - **Known-output Verification** — An exFAT file whose FAT chain ends before its recorded size must fail to read, naming the chain, never read short ([test_raw_image_vfs.py](../../crush/tests/test_raw_image_vfs.py), `test_exfat_file_with_a_cut_cluster_chain_is_refused`)
 - **Known-output Verification** — Three deliberately deleted exFAT test files must recover, names and content, to their reference hashes ([test_raw_image_vfs.py](../../crush/tests/test_raw_image_vfs.py), `test_exfat_recovers_all_three_with_intact_names`)
@@ -360,7 +364,11 @@ No forensic checks.
 
 #### ext2/3/4
 
-No forensic checks.
+- **Known-output Verification** — A file flagged encrypted (fscrypt) must read as the bytes stored through the end of its last block, matching the image's own blocks, and say on the file and the volume that it is ciphertext as stored ([test_raw_image_ext.py](../../crush/tests/test_raw_image_ext.py), `test_flagged_file_reads_as_stored_through_its_last_block`)
+- **Known-output Verification** — A file without the encrypt flag on the same volume must read at its recorded size, with no encryption status ([test_raw_image_ext.py](../../crush/tests/test_raw_image_ext.py), `test_unflagged_file_beside_it_reads_at_its_size`)
+- **Known-output Verification** — A name whose ext inode is blank stays listed, without content, with the reason ([test_raw_image_reader_notes.py](../../crush/tests/test_raw_image_reader_notes.py), `test_ext_unread_inode_names_its_reason`)
+- **Completeness** — A file whose block map points past the end of the volume, in an image that is whole, must be refused with the map's reason, never as an image that ends early ([test_raw_image_ext.py](../../crush/tests/test_raw_image_ext.py), `test_lost_block_map_is_named_not_put_down_to_the_image_end`)
+- *Not tested:* Source Immutability, No Side Effects, Read-only Media, Reproducibility
 
 #### F2FS
 
@@ -476,6 +484,16 @@ No forensic checks.
 - **Completeness** — Strings in arrays only the inactive snapshot reaches, lying in freed blocks, are listed and attributed to the previous snapshot ([test_realm_strings.py](../../crush/tests/test_realm_strings.py), `test_previous_snapshot_strings_are_attributed`)
 - **Reproducibility** — Parsing the same Realm file twice must produce structurally identical results ([test_forensic.py](../../crush/tests/test_forensic.py), `test_realm_parse_is_reproducible`)
 
+#### ESE database
+
+- **Source Immutability** — EseParser must not alter the content of the source file ([test_forensic.py](../../crush/tests/test_forensic.py), `test_ese_parser_does_not_modify_source`)
+- **Source Immutability** — EseParser must not change mtime or ctime of source files ([test_forensic.py](../../crush/tests/test_forensic.py), `test_ese_parser_does_not_change_timestamps`)
+- **No Side Effects** — EseParser must not create any sibling files (its SQL copy goes to the temp directory) ([test_forensic.py](../../crush/tests/test_forensic.py), `test_ese_parse_creates_no_sibling_files`)
+- **Read-only Media** — EseParser must succeed when evidence directory is 0o555 and file is 0o444 ([test_forensic.py](../../crush/tests/test_forensic.py), `test_ese_parser_works_on_readonly_media`)
+- **Known-output Verification** — An ESE database written by esent.dll must decode to exactly the values written into it ([test_forensic.py](../../crush/tests/test_forensic.py), `test_ese_fixture_known_output`)
+- **Reproducibility** — Parsing the same ESE database twice must produce identical tables and metadata ([test_forensic.py](../../crush/tests/test_forensic.py), `test_ese_parse_is_reproducible`)
+- *Not tested:* Completeness
+
 #### LevelDB
 
 - **Source Immutability** — LevelDB directory files must be byte-identical after parsing ([test_forensic.py](../../crush/tests/test_forensic.py), `test_leveldb_does_not_modify_source`)
@@ -531,7 +549,8 @@ No forensic checks.
 - **No Side Effects** — PlistParser must not create any sibling files next to the evidence ([test_forensic.py](../../crush/tests/test_forensic.py), `test_plist_parse_creates_no_sibling_files`)
 - **Read-only Media** — PlistParser must succeed when evidence directory is 0o555 and file is 0o444 ([test_forensic.py](../../crush/tests/test_forensic.py), `test_plist_parser_works_on_readonly_media`)
 - **Known-output Verification** — minimal_binary.plist must parse to exactly: {application, version=1, verified=True}, format=binary ([test_forensic.py](../../crush/tests/test_forensic.py), `test_plist_fixture_known_output`)
-- **Reproducibility** — Parsing the same binary plist twice must produce identical results ([test_forensic.py](../../crush/tests/test_forensic.py), `test_plist_parse_is_reproducible`)
+- **Known-output Verification** — In minimal_binary.plist, Show Hex must place the application row on its value object at 0x2C-0x3E and its key object at 0x0F-0x1B ([test_forensic.py](../../crush/tests/test_forensic.py), `test_plist_fixture_known_byte_ranges`)
+- **Reproducibility** — Parsing the same binary plist twice must produce identical results, Show Hex byte ranges included ([test_forensic.py](../../crush/tests/test_forensic.py), `test_plist_parse_is_reproducible`)
 - *Not tested:* Completeness
 
 #### Core Data optimized model (.omo)
@@ -550,6 +569,7 @@ No forensic checks.
 - **No Side Effects** — AbxParser.parse must not create any sibling files next to the source ([test_forensic.py](../../crush/tests/test_forensic.py), `test_abx_parse_creates_no_sibling_files`)
 - **Read-only Media** — AbxParser.parse must work when the source file is chmod 0o444 ([test_forensic.py](../../crush/tests/test_forensic.py), `test_abx_parser_works_on_readonly_media`)
 - **Known-output Verification** — Synthetic ABX <root attr="value"/> must decode to tag "root" with attribute attr="value" ([test_forensic.py](../../crush/tests/test_forensic.py), `test_abx_fixture_known_output`)
+- **Known-output Verification** — In the synthetic ABX <root attr="value"/>, Show Hex must place the tag on its START_TAG and END_TAG tokens (0x05-0x0C, 0x1C-0x23) and attr on its ATTRIBUTE token (0x0C-0x1C) ([test_forensic.py](../../crush/tests/test_forensic.py), `test_abx_fixture_known_byte_ranges`)
 - **Reproducibility** — Parsing the same ABX file twice must produce identical results ([test_forensic.py](../../crush/tests/test_forensic.py), `test_abx_parse_is_reproducible`)
 - *Not tested:* Completeness
 

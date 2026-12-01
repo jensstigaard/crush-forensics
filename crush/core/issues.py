@@ -1324,6 +1324,11 @@ MESSAGES: dict[str, str] = {
         "Inferred ASTC 4x4 ({a}, {b})",
         "atx.pixel_format_inferred_label",
     ),
+    "atx.pixel_format_gl_inferred_label": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "Inferred ASTC 4x4 ({a}, {b}) from GL internal format 0x{gl:04X}",
+        "atx.pixel_format_gl_inferred_label",
+    ),
     "atx.pixel_format_unknown": QT_TRANSLATE_NOOP(
         "ParseIssue",
         "Unknown ({a}, {b})",
@@ -1392,6 +1397,12 @@ MESSAGES: dict[str, str] = {
         "(seam score {other_score:.2f}). Lower score = smaller brightness jumps "
         "at the 128-pixel macro-tile boundaries",
         "atx.block_order_heuristic",
+    ),
+    "atx.block_order_raster": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "Raster order, derived from the payload size — the file does not record it: "
+        "{size:,} B is one block per 4x4 pixels; 128-pixel macro tiles would need {tiled:,} B",
+        "atx.block_order_raster",
     ),
     "atx.morton_as_stored": QT_TRANSLATE_NOOP("ParseIssue", "as stored", "atx.morton_as_stored"),
     "atx.morton_swapped": QT_TRANSLATE_NOOP("ParseIssue", "swapped", "atx.morton_swapped"),
@@ -1645,6 +1656,16 @@ MESSAGES: dict[str, str] = {
     ),
     # -- plist ------------------------------------------------------------
     "plist.parse_failed": QT_TRANSLATE_NOOP("ParseIssue", "{detail}", "plist.parse_failed"),
+    "plist.offsets_unavailable": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "No byte offsets for Show Hex: the object table can't be read ({detail})",
+        "plist.offsets_unavailable",
+    ),
+    "plist.offsets_mismatch": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "No byte offsets for Show Hex: the object table doesn't match the decoded value at {path}",
+        "plist.offsets_mismatch",
+    ),
     "plist.format_parse_failed": QT_TRANSLATE_NOOP(
         "ParseIssue",
         "plist (parse failed)",
@@ -1822,6 +1843,23 @@ MESSAGES: dict[str, str] = {
         "abx.multiple_roots",
     ),
     "abx.xml_failed": QT_TRANSLATE_NOOP("ParseIssue", "{detail}", "abx.xml_failed"),
+    "abx.offsets_unavailable": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "No byte offsets for Show Hex: the reconstructed XML can't be parsed into a tree",
+        "abx.offsets_unavailable",
+    ),
+    "abx.offsets_mismatch": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "No byte offsets for Show Hex: node {index:,} of the reconstructed XML is "
+        "{parsed}, but the decoded file has {decoded} there",
+        "abx.offsets_mismatch",
+    ),
+    "abx.offsets_count": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "No byte offsets for Show Hex: the reconstructed XML has {parsed:,} nodes, "
+        "the decoded file {decoded:,}",
+        "abx.offsets_count",
+    ),
     "abx.xml_failed_hint": QT_TRANSLATE_NOOP(
         "ParseIssue",
         "XML reconstruction failed; see right pane",
@@ -3082,6 +3120,234 @@ MESSAGES: dict[str, str] = {
         "is unavailable",
         "mmkv.offsets_mismatch",
     ),
+    # -- ESE (Extensible Storage Engine) --------------------------------
+    "ese.not_ese": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "Not an ESE database: no file header signature 0x89ABCDEF at offset 4",
+        "ese.not_ese",
+    ),
+    "ese.bad_page_size": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "The file header gives a page size of {size:,} B, which ESE does not use",
+        "ese.bad_page_size",
+    ),
+    "ese.streaming_file": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "ESE streaming file (.stm), not a database: its content is not decoded",
+        "ese.streaming_file",
+    ),
+    "ese.parse_failed": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "The ESE database could not be read: {detail}",
+        "ese.parse_failed",
+    ),
+    "ese.page_out_of_range": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "Page {page:,} is referenced but lies outside the file",
+        "ese.page_out_of_range",
+    ),
+    "ese.bad_page_tags": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "Page {page:,}: its tag array points outside the page; the page is skipped "
+        "(on a branch page, with the pages below it)",
+        "ese.bad_page_tags",
+    ),
+    "ese.bad_node": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "Page {page:,}, tag {tag}: the node's key sizes run past its data; the page is skipped "
+        "(on a branch page, with the pages below it)",
+        "ese.bad_node",
+    ),
+    "ese.bad_branch_node": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "Page {page:,}, tag {tag}: the branch node holds no child page number; "
+        "the pages below it are skipped",
+        "ese.bad_branch_node",
+    ),
+    "ese.record_failed": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "Page {page:,}, tag {tag}: the record could not be decoded and is skipped ({detail})",
+        "ese.record_failed",
+    ),
+    "ese.old_format": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "Format revision 0x{revision:x} stores tagged columns in the layout used before "
+        "Windows XP SP3, which is not supported: they are read with the current layout "
+        "and may be wrong",
+        "ese.old_format",
+    ),
+    "ese.row_limit": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "First {limit:,} rows shown for: {tables}",
+        "ese.row_limit",
+    ),
+    "ese.page_loop": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "Page {page:,} is referenced a second time in the same B+-tree; not read again",
+        "ese.page_loop",
+    ),
+    "ese.no_fdp": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "The catalog gives no root page for table {table}",
+        "ese.no_fdp",
+    ),
+    "ese.template_missing": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "Table {table} is derived from template table {template}, which is not in the "
+        "catalog: the template's columns are not decoded",
+        "ese.template_missing",
+    ),
+    "ese.table_problem": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "Table {table}: {problem}",
+        "ese.table_problem",
+    ),
+    "ese.date_out_of_range": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "DateTime value {value} is outside the range of dates that can be shown",
+        "ese.date_out_of_range",
+    ),
+    "ese.value_too_short": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "A {type} value is only {size} B long",
+        "ese.value_too_short",
+    ),
+    "ese.codepage_unsupported": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "Text column with codepage {codepage}, which is not decoded",
+        "ese.codepage_unsupported",
+    ),
+    "ese.text_decode_failed": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "Text is not valid in its declared codepage {codepage}: {detail}",
+        "ese.text_decode_failed",
+    ),
+    "ese.text_cut": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "Text ends in {count} byte(s) that are not a complete character in codepage "
+        "{codepage} ({hex}); shown up to them, all stored bytes kept",
+        "ese.text_cut",
+    ),
+    "ese.partly_decoded": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "Table {table}: {count:,} text value(s) end in an incomplete character and are "
+        "shown up to it, e.g. {reason}",
+        "ese.partly_decoded",
+    ),
+    "ese.decompress_failed": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "Compressed value could not be decompressed: {detail}",
+        "ese.decompress_failed",
+    ),
+    "ese.compression_unsupported": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "Value compressed with {scheme}, which is not supported",
+        "ese.compression_unsupported",
+    ),
+    "ese.scrubbed": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "Value was scrubbed (overwritten) by ESE; it holds no data",
+        "ese.scrubbed",
+    ),
+    "ese.encrypted": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "Value is encrypted by ESE; it is not decrypted",
+        "ese.encrypted",
+    ),
+    "ese.fixed_out_of_record": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "Fixed column {column}: its catalog offset lies outside the record",
+        "ese.fixed_out_of_record",
+    ),
+    "ese.unknown_column": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "Tagged column id {id} is not in the catalog",
+        "ese.unknown_column",
+    ),
+    "ese.bad_multi_value": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "Multi-valued column {column}: the value list is cut off",
+        "ese.bad_multi_value",
+    ),
+    "ese.text_odd_length": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "Text declared as codepage {codepage} (UTF-16) has an odd length of {size:,} B, "
+        "so it is not UTF-16; the stored bytes are shown",
+        "ese.text_odd_length",
+    ),
+    "ese.bad_lv_reference": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "Long value reference of {size} B (expected 4 or 8)",
+        "ese.bad_lv_reference",
+    ),
+    "ese.lv_missing": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "Long value {lid} is not in the table's long-value tree",
+        "ese.lv_missing",
+    ),
+    "ese.lv_no_root": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "Long value {lid}: its chunks are present but its root (total size) is not",
+        "ese.lv_no_root",
+    ),
+    "ese.lv_gap": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "Long value {lid}: no chunk before offset {offset:,}",
+        "ese.lv_gap",
+    ),
+    "ese.lv_size_mismatch": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "Long value {lid}: its chunks give {actual:,} B, its root says {size:,} B",
+        "ese.lv_size_mismatch",
+    ),
+    "ese.not_decoded": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "Table {table}: {count:,} value(s) shown as raw bytes, e.g. {reason}",
+        "ese.not_decoded",
+    ),
+    "ese.deleted_records": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "{count:,} record(s) are flagged deleted but still stored; shown with record "
+        "state Deleted",
+        "ese.deleted_records",
+    ),
+    "ese.dirty_shutdown": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "Dirty shutdown: changes may still be only in the transaction logs (.log), "
+        "which are not applied here",
+        "ese.dirty_shutdown",
+    ),
+    "ese.times_local": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "Header times are the writing system's local time, without a time zone; "
+        "DateTime columns are shown as stored (OLE Automation dates, time zone not recorded)",
+        "ese.times_local",
+    ),
+    "ese.checksums_not_verified": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "Page checksums are not verified",
+        "ese.checksums_not_verified",
+    ),
+    "ese.sql_failed": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "The SQL copy of the tables could not be written: {detail}",
+        "ese.sql_failed",
+    ),
+    "ese.sql_table_missing": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "{table}: not in the SQL copy ({reason}): SQL queries can't reach it, only the rows shown",
+        "ese.sql_table_missing",
+    ),
+    "ese.sql_too_many_columns": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "{count:,} columns, more than the {limit:,} SQLite allows",
+        "ese.sql_too_many_columns",
+    ),
+    "ese.sql_create_failed": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "SQLite refused the table: {detail}",
+        "ese.sql_create_failed",
+    ),
     # -- SEGB -------------------------------------------------------------
     "segb.unrecognized": QT_TRANSLATE_NOOP(
         "ParseIssue",
@@ -3479,6 +3745,11 @@ MESSAGES: dict[str, str] = {
         "ParseIssue",
         "the record's offsets could not be read ({detail})",
         "locate.segb_record_offsets",
+    ),
+    "locate.ese_node_unreadable": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "its node (page {page}, tag {tag}) could not be read again",
+        "locate.ese_node_unreadable",
     ),
     # -- Several notes about one thing ------------------------------------------
     "common.notes": QT_TRANSLATE_NOOP("ParseIssue", "{notes}", "common.notes"),
@@ -4021,6 +4292,13 @@ MESSAGES: dict[str, str] = {
         "recovered (content intact)",
         "entry.recovered_intact",
     ),
+    "entry.recovered_unverified": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "recovered, content unverified: nothing on the volume contradicts it, but the "
+        "volume does not record whether its clusters were reused, so the content can be "
+        "another file's",
+        "entry.recovered_unverified",
+    ),
     "entry.recovered_assumed_contiguous": QT_TRANSLATE_NOOP(
         "ParseIssue",
         "recovered on an assumption: the cluster chain is gone, so the content is read "
@@ -4033,6 +4311,12 @@ MESSAGES: dict[str, str] = {
         "not recoverable: {detail}",
         "entry.not_recoverable",
     ),
+    "entry.recovered_size_unknown": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "size not recorded: the record's data attribute is in an extension record that "
+        "was not read, so the 0 bytes shown are not the file's size",
+        "entry.recovered_size_unknown",
+    ),
     "entry.recovery_note": QT_TRANSLATE_NOOP(
         "ParseIssue",
         "recovery note: {detail}",
@@ -4042,6 +4326,16 @@ MESSAGES: dict[str, str] = {
         "ParseIssue",
         "(folder no longer present)",
         "entry.original_folder_gone",
+    ),
+    "entry.orphan_folder": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "{path} (an orphaned folder: where it sat in the tree is not recorded)",
+        "entry.orphan_folder",
+    ),
+    "entry.orphan_folder_unnamed": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "(not named: no entry on the volume names the folder this entry is in)",
+        "entry.orphan_folder_unnamed",
     ),
     "entry.raw_volume_note": QT_TRANSLATE_NOOP(
         "ParseIssue",
@@ -4089,9 +4383,125 @@ MESSAGES: dict[str, str] = {
     ),
     "entry.raw_volume_damage": QT_TRANSLATE_NOOP(
         "ParseIssue",
-        "{count} damaged structure(s) recorded and skipped while the volume was listed, "
-        "first: {first}",
+        "{count} part(s) of the volume could not be read or failed a check while it was "
+        "listed, first: {first}",
         "entry.raw_volume_damage",
+    ),
+    "entry.raw_file_note": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "Filesystem reader note ({issue}): {detail}",
+        "entry.raw_file_note",
+    ),
+    "entry.raw_file_note_failed": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "the reader's {check} for this file could not run, so what it reports is not "
+        "known: {detail}",
+        "entry.raw_file_note_failed",
+    ),
+    "entry.raw_note_past_valid_data": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "the content past the file's ValidDataLength is read as zeros, not from its "
+        "clusters (reader detail: {detail})",
+        "entry.raw_note_past_valid_data",
+    ),
+    "entry.raw_note_valid_data_damaged": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "the file's ValidDataLength is larger than its size, so the file is read to its "
+        "size (reader detail: {detail})",
+        "entry.raw_note_valid_data_damaged",
+    ),
+    "entry.raw_note_entry_set_checksum": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "the file's directory entry set fails its checksum, so where its content is read "
+        "from is not vouched for (reader detail: {detail})",
+        "entry.raw_note_entry_set_checksum",
+    ),
+    "entry.raw_note_clusters_marked_free": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "clusters the content is read from are marked free, so they can hold other data "
+        "(reader detail: {detail})",
+        "entry.raw_note_clusters_marked_free",
+    ),
+    "entry.raw_note_fat_copies_differ": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "the FAT copies disagree on the file's cluster chain; the content follows the "
+        "table in use and may not be the file's from that point (reader detail: {detail})",
+        "entry.raw_note_fat_copies_differ",
+    ),
+    "entry.raw_note_no_pointer_zeros": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "blocks with no pointer were read as zeros, which a sparse hole and a damaged "
+        "pointer both look like (reader detail: {detail})",
+        "entry.raw_note_no_pointer_zeros",
+    ),
+    "entry.raw_note_previous_size": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "the file is read at its previous size; bytes stored past it are not in the "
+        "content shown (reader detail: {detail})",
+        "entry.raw_note_previous_size",
+    ),
+    "entry.raw_note_roll_forward": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "the content comes in part from the roll-forward log written after the last "
+        "checkpoint (reader detail: {detail})",
+        "entry.raw_note_roll_forward",
+    ),
+    "entry.raw_note_blocks_unreached": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "the inode counts more blocks than its map reaches, so the content can hold "
+        "zeros or other bytes where those blocks belonged (reader detail: {detail})",
+        "entry.raw_note_blocks_unreached",
+    ),
+    "entry.raw_note_record_torn": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "the file's MFT record failed its update sequence check and was read as it "
+        "stands (reader detail: {detail})",
+        "entry.raw_note_record_torn",
+    ),
+    "entry.raw_note_link": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "a link (junction or symbolic link); its stored target and times are in the "
+        "reader detail: {detail}",
+        "entry.raw_note_link",
+    ),
+    "entry.raw_unreached": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "not reached from the root folder and not read: {detail}",
+        "entry.raw_unreached",
+    ),
+    "entry.raw_unreached_count": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "{count} entry(ies) the reader found are not reached from the root folder and are "
+        "listed in $Unreached, without content",
+        "entry.raw_unreached_count",
+    ),
+    "entry.raw_volume_state": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "Filesystem reader note after listing: {detail}",
+        "entry.raw_volume_state",
+    ),
+    "entry.raw_volume_not_read": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "Not read, found while listing: {detail}",
+        "entry.raw_volume_not_read",
+    ),
+    "entry.raw_volume_check_failed": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "the reader's {check} after listing could not run, so what it checks is not "
+        "known: {detail}",
+        "entry.raw_volume_check_failed",
+    ),
+    "entry.raw_encrypted_files": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "{count} file(s) are flagged encrypted (fscrypt) and are shown as the stored "
+        "ciphertext, not decrypted",
+        "entry.raw_encrypted_files",
+    ),
+    "entry.raw_encrypted_as_stored": QT_TRANSLATE_NOOP(
+        "ParseIssue",
+        "flagged encrypted (fscrypt) and not decrypted: the content is the stored "
+        "ciphertext, which can run past the recorded size to the end of its last block",
+        "entry.raw_encrypted_as_stored",
     ),
     "entry.raw_volume_damage_listed": QT_TRANSLATE_NOOP(
         "ParseIssue",

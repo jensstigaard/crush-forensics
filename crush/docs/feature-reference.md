@@ -143,14 +143,29 @@ On NTFS, a file's recorded size is not always what the volume stores for it:
 
 On APFS and HFS+, a file macOS compressed (zlib, LZVN, LZFSE or stored, in the compression attribute or the resource fork) shows its content. A file compressed with LZBITMAP, a format Apple has not published, is listed at its size, and reading it fails with that reason. A file that carries a compression attribute without being flagged compressed is read as stored, as macOS reads it, and the volume's status counts it.
 
+On ext4 and F2FS, a file flagged encrypted (fscrypt) is not decrypted. Its content is the ciphertext as stored, through the end of the block that holds its last byte, so it can be longer than the recorded size: fscrypt encrypts whole blocks, and ciphertext cut at the recorded size could not be decrypted. The file's status says so, and the volume's status counts such files.
+
+A file whose map no longer reaches part of it (a block map or run list that fails its check or points outside the volume) is refused with that reason. Only a file whose missing bytes lie past the end of the image is reported as cut off by the image.
+
+### What the reader reports beyond the listing
+
+The reader says more about a volume and its files than the tree shows, and Crush puts it where it applies:
+
+- **On the file**, in its **Entry status**: what bears on the content shown. On exFAT, bytes past the file's ValidDataLength are read as zeros, not from its clusters; a damaged ValidDataLength, an entry set that fails its checksum and clusters marked free are named too. On FAT, the FAT copies disagreeing on the file's chain; on APFS, a file read at its previous size; on F2FS, content from the roll-forward log or blocks the map no longer reaches; on NTFS, a record read in spite of a failed update sequence check, and a link's stored target and times. Each says what it means for the content, followed by the reader's own wording as the **reader detail**. On QNX6, blocks with no pointer read as zeros; the reader knows this only once the file has been read, so the note appears after the file is first opened, hashed or exported.
+- **On the volume**: what the reader says about the volume as a whole after listing it (e.g. an ext journal that needs recovery, folders whose names are encrypted, an F2FS checkpoint not marked as a clean unmount), what of an APFS container was not read, and the checks the reader runs once the whole volume is walked (F2FS and QNX6 count the inodes reached against the volume's own count, exFAT counts allocated clusters no live entry reaches). What a check finds is part of the volume's damage count. A check that fails to run says so.
+- **Names whose inode cannot be read** (ext, F2FS, JFFS2, UBI, UBIFS) are listed with no content, and their status gives the reader's reason.
+- **YAFFS objects no listing reaches** (the folder above them has no header in the image, or they hold data and no header of their own) are listed, without content, in a `$Unreached` folder on the volume, each with the reader's description; the volume's status counts them.
+
 ### Deleted files
 
 For **NTFS, FAT32, FAT16, FAT12, exFAT, YAFFS2, JFFS2, UBIFS and QNX EFS** volumes (the filesystems the underlying reader has this for), a `$Recovered` folder appears alongside the live files. On NTFS, FAT32, FAT16, FAT12 and exFAT it contains every directory/MFT record still on disk whose entry is marked free but hasn't yet been overwritten — this is filesystem-level deletion, not the Recycle Bin. A file sitting in `$Recycle.Bin` (NTFS) is a completely ordinary, live file from the filesystem's point of view and already appears in the normal tree; `$Recovered` is a level below that: records for files already removed from (or bypassing) the Recycle Bin, recoverable only because the filesystem hasn't reused that specific record/directory slot for something else yet.
 
-- Every entry is listed, including ones judged **not recoverable** (data clusters already reused, attributes overflowed the record, or it's a deleted directory — recursing into a deleted directory's own contents isn't attempted). The Properties panel states the reason; attempting to open one of these shows a clear error rather than wrong or partial bytes.
+- Every entry is listed, including ones judged **not recoverable** (data clusters already reused, attributes overflowed the record, or it's a deleted directory — recursing into a deleted directory's own contents isn't attempted). The Properties panel states the reason; attempting to open one of these shows a clear error rather than wrong or partial bytes. An NTFS record whose data attribute is in an extension record that was not read has no known size: it shows 0 bytes, and the Properties panel says the size is not recorded.
 - Recovered files are placed **flat** under `$Recovered`, not reassembled into the folder structure they were originally deleted from.
 - **FAT32, FAT16 and FAT12** cannot recover a deleted file's first character — the delete operation overwrites exactly that byte on disk. Such a name is shown with a leading `_` in place of the lost character (the same convention long used by DOS/Windows undelete tools), e.g. a deleted `one.jpg` reappears as `_ne.jpg`. The lost character doesn't affect the file's **content**. exFAT does not have this limitation.
-- **FAT32, FAT16 and FAT12** also zero a deleted file's cluster chain, so where its clusters after the first lay is no longer recorded. Its content is read as one run from its first cluster, the way a file is usually written onto a volume with room, but the volume can't confirm it: a file that was fragmented reads with other data in it. The Properties panel says **recovered on an assumption** for such a file. A deleted exFAT file keeps its layout (a contiguous file is recorded as such, a fragmented one keeps its chain) and says **recovered (content intact)**.
+- **FAT32, FAT16 and FAT12** also zero a deleted file's cluster chain, so where its clusters after the first lay is no longer recorded. Its content is read as one run from its first cluster, the way a file is usually written onto a volume with room, but the volume can't confirm it: a file that was fragmented reads with other data in it. The Properties panel says **recovered on an assumption** for such a file. A deleted exFAT file keeps its layout (a contiguous file is recorded as such, a fragmented one keeps its chain).
+- **FAT32, FAT16, FAT12 and exFAT** record nowhere whether a cluster was reused after a file let go of it: a later file can have written there and been deleted in turn. A recoverable file there says **recovered, content unverified**: nothing on the volume contradicts it, and its content is a candidate that can be another file's. Recovered NTFS, flash and QNX EFS files say **recovered (content intact)**.
+- **exFAT orphans** are listed in an `$Orphaned` folder beside `$Recovered`: entry sets still marked in use, in allocated clusters that no live folder reaches (e.g. after a folder's entry was lost). They are not deleted files. Each is read like a recovered file, says **content unverified**, and its **Original folder** gives the path from the first orphaned folder above it, or says no entry names its folder.
 
 **YAFFS2, JFFS2 and UBIFS** never overwrite in place: a change is written to a new page or node and the old one stays until garbage collection erases its block. A deleted file's last name, size, modification time and content can therefore outlive the deletion, and each one still on the flash is listed in `$Recovered`:
 
@@ -319,6 +334,7 @@ The left panel shows the loaded archive or folder as a tree.
   - **Show Format Info** — opens a popup showing the identified format name, category, platforms, parser support status, signatures, forensic relevance, reference links (opened in your browser) and the date of the last review. When the signatures match several formats equally, it lists those candidates instead of picking one. Also updates the Properties panel. Works for unsupported formats — useful for quickly understanding what a file is before deciding how to examine it
   - **Compute Hash** — submenu: **MD5**, **SHA-1**, **SHA-256** or **All** (all three in one read pass). Hashes the file, or every file in the folder and its subfolders, over its content as Crush reads it — for an archive member, its unpacked content; the same bytes the [integrity](#integrity-mode) hashes cover. Runs behind a progress dialog with **Cancel**. The result lists each file with its source (what it was opened from — paths are within it), its path, the bytes read, the hashes, the result and its entry status; a file that couldn't be read is listed with the reason, a file whose entry status says no content is read or stored (a special file, a link whose target isn't decoded, an entry with no content in a backup …) is listed as **Not hashed: no content read** rather than with the hash of no bytes, a folder with an entry status (e.g. one that couldn't be listed) is listed too, and a cancelled run says the list is incomplete. **Copy All** and **Save As…** (CSV or tab-separated text, with that summary on top) take the whole list; right-clicking a cell offers **Copy cell** (its full text, e.g. one hash), **Copy row (TSV)** and **Copy selection (TSV)**, as in the table viewers. Every value is also written to the log and shown in the [Properties panel](#properties-panel) while the source is open. Right-clicking inside a selection of two or more entries — files, folders or both — offers **Compute Hash of N selected entries** for all of them (folders all the way down)
   - **Export…** — extract the file or folder to disk
+  - **Export to ZIP…** — export the file or folder into a new or an existing ZIP archive (see [Export to a ZIP archive](#export-to-a-zip-archive))
 
 **Column widths:** the **Name** column widens to fit the names shown as folders are expanded, scrolled or the panel is resized — up to the room the other columns leave, so Size, Files, Total Size and Type stay in view; widen the panel to give it more. It doesn't shrink again when a folder is collapsed. A name that still doesn't fit is shortened in the middle (`IMG_2024…_edited.jpg.exe`), so its start and extension stay visible; the full name is in the tooltip. Dragging the column by hand turns the automatic width off until the next source is loaded. The search results list does the same for **Name** and **Path**.
 
@@ -545,7 +561,7 @@ Values are displayed as `YYYY-MM-DD HH:MM:SS[.fraction] UTC`. The conversion is 
 - **Open in Hex** — view cell bytes as hex
 - **Open as new tab** — submenu: **Auto-detect** (best-guess parser, e.g. a plist stored inside a SQLite column), or force **Hex** / **Text** / **Protobuf** / **FlatBuffers**. Each cell opens in its own tab — opening several cells from the same column (or from different rows of an ad-hoc SQL query) never collides into one shared tab. The tab tooltip and Properties panel show where the artifact came from: source table or full query text, column, row, and the originating database file
 - **Export…** — save the cell value to disk
-- **Copy cell / Copy row / Copy selection**
+- **Copy cell / Copy row / Copy selection** — **Copy cell** copies a cell holding stored bytes (a BLOB, a SEGB payload) as hex, and a value decoded from stored bytes (ESE text, dates, GUIDs) as the text shown; **Copy row** and **Copy selection** copy the text shown, tab-separated
 
 ### Hex Viewer
 
@@ -621,6 +637,8 @@ When an archive isn't resolved (references to objects that don't exist, a cycle,
 A compiled Core Data model (`.mom`) is recognised by its content — an NSKeyedArchiver archive whose root object is an `NSManagedObjectModel`, whatever the file is called — and gets a **Core Data Model** tab first: the same rows as the SQLite viewer's [Core Data Model](#core-data-stores) view, without column candidates (there is no store to match against), with every stored key of the selected row below. Decoded, Stored archive and Text stay. The Properties panel names the format Core Data Model; how the plist is stored is in **Plist format**. An optimized model (`.omo`, recognised by its first bytes `momv2$sr`) is not decoded: it opens in the Hex Viewer with a status saying so.
 
 A bytes value that holds a plist — binary or XML, an archive or not — keeps its bytes as the value and gets a child row **decoded (plist)** or **decoded (NSKeyedArchiver)** with what Crush decoded from them; when they can't be decoded, the child row says why.
+
+A binary plist has a **Show Hex** pane on every tree that shows its structure as stored: **Decoded** for a plist that isn't an NSKeyedArchiver archive (or an archive that wasn't resolved), and **Stored archive**. A row highlights its object's bytes in the file (marker, length and value; for an array or dictionary, its object references), and a dictionary entry its key string too. Clicking a byte of an object selects the first row that shows it. A resolved archive's **Decoded** tree has no Show Hex yet, nor does the tree decoded from a plist embedded in a bytes value (the bytes value's own row does). If the object table can't be read, or doesn't match the decoded value, the Properties panel says so in **Hex offsets**.
 
 ### JSON Viewer
 
@@ -937,6 +955,7 @@ iOS apps sometimes store Protobuf bytes as a `<data>` field inside an NSKeyedArc
 
 Decodes Android Binary XML (ABX) format used in Android system and app settings directories. The reconstructed-XML pane is pretty-printed and has a Ctrl+F search bar (regex/case options, hit navigation). Files with multiple top-level elements and no enclosing root (e.g. `settings_secure.xml`) are wrapped in a synthetic `<abx-root>` so they still resolve to a tree.
 
+**Hex provenance** — **Show Hex** opens the hex view over the file; selecting a tree row highlights the tokens it was decoded from: an element from its start tag to its end tag, its tag row both tag tokens, an attribute its attribute token, text its TEXT or CDATA tokens, and each entry a `<map>` lists by name its value attribute, text or element. Clicking a byte selects the deepest row it belongs to.
 ### SEGB / Biome Viewer
 
 Decodes Apple SEGB v1 and v2 files from the Biome framework. Shows timestamped records from app usage, screen time, Siri interaction, and location-adjacent signals.
@@ -1242,12 +1261,72 @@ The same format database is published online at <https://kalink0.github.io/crush
 
 Right-click any file or folder in the Filesystem panel and choose **Export…**. For folders, the entire subtree is exported preserving the directory structure. If the destination folder already has a same-named file or folder, you're asked to confirm before it's overwritten.
 
+Names are exported so that each entry lands in its own place inside the export folder. Characters Windows can't hold, reserved device names (`CON`, `NUL` …) and names that are no file name (empty, `.`, `..` — an archive can store a member path like `a/../../x`) are replaced with `_`. A name already used in the same folder — the same after replacing, or differing only in case, as Windows, macOS and exFAT would store `Report.pdf` and `report.pdf` as one file, or only in Unicode form (`é` stored as one code point or as `e` plus a combining accent, which look the same) — gets a number (`report (2).pdf`), as does a name an archive holds twice. Every such entry is listed in `crush-export-renames.txt` next to the exported data, with its path in the evidence, its exported path and why: `windows-safe`, `numbered`, or both. The same applies to the copies Crush makes for an external tool (Send to Peach, Run Analyzer); there each changed name is recorded in the Crush log.
+
 A file whose bytes can't be read from the evidence (for example, one a disk image's reader returns shorter than its recorded size) is not exported, and nothing is left under its name; the export goes on with the other files. When it's done, the message says how many files were not exported, and `crush-export-failed.txt`, next to the exported data, lists each one's path in the evidence and the reason; with integrity mode on, `crush-export-hashes.txt` notes the count too. Exporting a single file that can't be read fails, with the reason, and puts nothing into the destination folder.
 
 **Cancel** in the export dialog (or Esc) stops the export before the next file, or mid-file. The file being copied is removed, so no file is left partly written under its name. What was exported until then stays, and `crush-export-cancelled.txt` next to it says the export is incomplete and how many files were exported; with integrity mode on, `crush-export-hashes.txt` lists those files and starts with the same note. A cancelled single-file export leaves nothing. **Export as .logarchive…** can be cancelled too: nothing is saved, and the message says if an existing `.logarchive` of that name had already been removed to be replaced.
 
 ---
 
+### Export to a ZIP archive
+
+Right-click a file or folder and choose **Export to ZIP…** to export it into a ZIP archive instead of a folder. A dialog asks where the archive goes and how it is written. The archive is always a full path: the folder last used in the window is preset; before the first ZIP export in a window there is none, and **Export** stays off until a full path is entered or chosen with **Browse…**. A bare name or relative path isn't accepted, as it would land in the app's working directory — perhaps the evidence folder, or one that is read-only. `~` is expanded and `.zip` added if missing. If the archive would go into the folder of an open source, or the folder that holds an open source file (an image, an archive), you're asked first; answering *No* goes back to the dialog.
+
+- **Structure in the archive** — where each entry goes:
+  - *Only the file or folder itself, at the top* — `index.html`, or a folder as `www/…`.
+  - *With its source path* — under the folders above it, from the root of its source: `var/www/index.html`, `var/www/…`. Those folders are stored as (empty) folder entries.
+
+  and, for a folder, what happens with its contents:
+  - *Folder contents in their folder structure* — `www/css/style.css`, `www/img/logo.png`.
+  - *All files of a folder in one folder* — `www/style.css`, `www/logo.png`, from any depth; subfolders (empty ones too) aren't stored. A name the folder already holds gets a number (`style (2).css`). **Every** file taken out of a subfolder is listed in the renames list beside the archive with its path in the evidence — `Media/Downloads/invoice.pdf` → `Media/invoice.pdf` — so where it came from stays on record; for a file from an app container that path is often the finding.
+
+  The dialog shows an example of where an entry goes with the choices made.
+- **Compression** — *Deflate* (the standard; every tool opens it, Windows Explorer included), *No compression* (store), *BZIP2* or *LZMA* (smaller, but not opened by Windows Explorer). Deflate and BZIP2 take a **level** from 1 (fastest) to 9 (smallest).
+- **Encrypt with a password (AES-256)** — the files' contents are encrypted (WinZip AES, 256-bit key). The names of files and folders, their sizes and times stay readable: the ZIP format can't hide them. Folder entries hold no data and are left unencrypted. Opens in 7-Zip, WinRAR, WinZip and others; Windows Explorer can't reliably open AES-encrypted archives, nor can Info-ZIP's `unzip` 6. The password is typed twice and never written to the log; the log records only that the archive is encrypted.
+- **Split into parts of** N MB or GB — the archive is cut byte for byte into parts `name.zip.001`, `name.zip.002` …, each N in size but the last (1 MB = 1,000,000 bytes, so 4 GB parts fit on FAT32). 7-Zip opens `.001` directly; for other tools put the parts together first (`copy /b name.zip.001+name.zip.002 name.zip` on Windows, `cat name.zip.0* > name.zip` elsewhere). A later export can replace a split archive, but not add to it: if parts by that name are already there, you're asked before they are all replaced (left-over parts beyond the new last one are removed, so none reads as part of the new archive). Splitting and encryption can be combined.
+
+The options are kept for the next ZIP export in the same window, but not the password.
+
+If the archive doesn't exist yet, it is created. If it exists (and isn't split), you choose:
+
+- **Add to Archive** — the export is added and the archive's other entries are kept.
+- **Replace Archive** — a new archive replaces it.
+
+When adding, and the archive already holds an entry under the same path, you're asked what to do with it (the dialog names the first ten of those entries; **Show Details…** lists them all):
+
+- **Replace** — the entry in the archive is taken out and the export takes its place; for a folder, the folder with everything in it, so no file from the earlier export stays mixed in. Each entry taken out is listed beside the archive in `www.zip.crush-export-replaced.txt` — in every mode, with or without integrity mode — with the evidence path of the entry that took its place, and named in the log.
+- **Add Beside** — the export is stored next to it under a numbered name (`case (2)/`, `report (2).pdf`), so nothing is overwritten and no name appears twice; the new name is listed in the renames list beside the archive.
+
+Replacing rebuilds the archive: its other entries are copied over as they are stored — still compressed, still encrypted, byte for byte — so it needs no password, even for entries encrypted with another one. Entries added to an existing archive are compressed and encrypted as the dialog says; the archive's other entries keep theirs, so an archive can end up with encrypted and unencrypted entries side by side.
+
+A file that isn't a ZIP archive can only be replaced. Whether an entry is already in the archive is checked where the chosen structure puts it. Entries are compressed as chosen (ZIP64 for large files). Names are made Windows-safe as for a folder export.
+
+**Entry times.** Each entry carries the source's modification time in UTC — in the DOS date fields and, where it fits (1901–2038), to the second in an Info-ZIP extended timestamp, which 7-Zip and `unzip` prefer. The time of the export is never used. Where the time comes from is listed for **every** entry in `www.zip.crush-export-times.txt` beside the archive, with the source time and the DOS time stored:
+
+- `source` — the source's own time. DOS times count 2-second steps, so an odd second is stored one second earlier.
+- `clamped` — the source's time is outside what the DOS fields hold (1980–2107): they hold the nearest they can, and the extended timestamp keeps the exact second where it fits.
+- `none` — the source gives no time, or it can't be converted: the DOS fields hold the placeholder 1980-01-01 00:00:00 and there is no extended timestamp, so no tool shows it as a real time.
+
+Folders on a source path carry their own times too — from search results as from the tree, as both take the path from the source's own nodes — and with entries from several sources, each source's folder carries the time of the source's root.
+
+**How the export is documented.** With integrity mode on, a hash list goes **beside the archive**, named after it: `www.zip.crush-export-hashes.txt`. A split archive's lists are named `www.zip.split.crush-export-…`, so an archive and a split archive of the same name never overwrite or remove each other's lists. It starts with the time (UTC), how many files were written or added, the options (never the password) and the SHA-256 and size of the finished archive — for a split one, of each part and of the parts put together, which a hash list inside the archive couldn't hold. Then follows each file's SHA-256, size and path in the archive. Adding to an archive appends a section for that export, with the archive's new hash and any entries replaced; the earlier sections stay, their archive hash being of the archive as it was then. Replacing the whole archive writes a new list; what the archive replaced held — its entries, or the parts of a split one — is listed in the replaced list. Without integrity mode no list is written; one already beside the archive gets a note that the files added weren't hashed, or is removed when the archive it described is replaced.
+
+**The archive holds only the exported files.** Two more lists go beside it, named after it, whenever there is something to list (with or without integrity mode): `www.zip.crush-export-renames.txt` (every entry whose path in the archive isn't its path in the evidence, each with its path in the evidence and why: `flattened` — taken out of its subfolder into one folder, `numbered` — its name was taken, `windows-safe` — characters Windows can't hold, a reserved device name or a name that is no file name (`.`, `..`) replaced; several reasons together, e.g. `flattened, numbered`) and `www.zip.crush-export-failed.txt` (files that couldn't be read, with the reason). Like the hash list, each starts with the time and the archive, gets a section appended when adding to the archive, and is replaced — or removed, if this export has nothing to list — when the archive is written anew. A file that can't be read is left out — no entry holds part of it; a single file that can't be read fails the export. The Crush log records the same: the options, each renamed, replaced or unreadable file, each file's SHA-256 and the archive's.
+
+The archive — each part of a split one — and its lists are written to temporary files beside it and only moved into place when complete. **Cancel**, an error or a crash therefore never leaves a partly written archive under its name, and an archive you were adding to (or replacing entries in) stays exactly as it was. Replacing files is all or nothing: the files there are first moved aside under hidden names, then the new ones put in place, and only then the old ones deleted. If a file can't be replaced — a part open in 7-Zip on Windows, say — everything is put back as it was and the export reports which file it was; there are never new parts mixed with old ones under the archive's name, and no temporary file is left behind. Adding to an archive needs free space for a copy of it in the same folder.
+
+#### Several entries at once
+
+Select several files and folders in the tree (Ctrl/Shift-click), right-click one of them and choose **Export N selected entries to ZIP…**. In the search results the same entry is there for the results selected, and **Export all N results to ZIP…** puts the whole filtered set into one archive; their source paths come from the source's own nodes, as from the tree. The same dialog and choices apply to each entry. With the source path, entries from different levels keep where they came from:
+
+```
+private/var/mobile/a.db    ← a file, deep down
+private/var/logs/x.log     ← a folder, one level higher, with its content
+top.txt                    ← a file at the top
+```
+
+If the selection comes from several opened sources, each source gets its own folder first (`case/private/…`, `phone/…`), so their entries don't mix. Sources with the same name are numbered in the order they come — `userdata/`, `userdata (2)/` — compared without case, as Windows would extract `Userdata` and `userdata` into one folder. Which folder holds which source is listed beside the archive in `www.zip.crush-export-sources.txt`, with what each source was opened from (the image, archive or folder path). An entry inside a selected folder is not stored twice: the folder brings it along. When adding to an archive, folders the archive already holds are shared; only a selected file or folder whose path is already in the archive is replaced or stored beside it, as you choose. A file that can't be read is left out and listed; the export still completes.
 ## Value Inspector
 
 **Tools → Value Inspector…** opens a persistent, non-modal window that shows every plausible interpretation of a single value — numeric, timestamp, UUID, network address, or raw hex bytes.
@@ -1319,4 +1398,4 @@ Integrity mode adds hashing and traceability to file access:
 
 ## Bugs and feature requests
 
-Found a bug or have a suggestion? Open an issue on [GitHub](https://github.com/kalink0/crush-forensics/issues). Please include the Crush version (shown in **Help → About**), your OS, and steps to reproduce.
+Found a bug or have a suggestion? Open an issue with one of the [issue forms](https://github.com/kalink0/crush-forensics/issues/new/choose) on GitHub.

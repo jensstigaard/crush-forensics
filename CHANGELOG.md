@@ -2,6 +2,34 @@
 
 All notable changes to Crush will be documented in this file.
 
+## Unreleased
+
+### New Features
+
+- Added a parser for ESE (Extensible Storage Engine / JET Blue) databases — SRUM `SRUDB.dat`, Windows Search `Windows.edb`, `WebCacheV01.dat`, `ntds.dit` and others: every table in the Table Viewer with each record's state (Live, or Deleted for a record ESE flagged but has not removed yet) and page, values decoded by the catalog's declared column types and codepages, multi-valued columns, long values, 7-bit/Xpress/LZ4-compressed values, a [Schema] table, and a temporary SQLite copy for SQL. Pure Python, written against Microsoft's open-source ESE engine; tested with databases written by Windows' own esent.dll. ([@Gear-I](https://github.com/Gear-I), [#210](https://github.com/kalink0/crush-forensics/pull/210), [#213](https://github.com/kalink0/crush-forensics/pull/213))
+- Added to ESE databases -> Support for the Table Viewer's Show Hex pane over the database file: a row highlights its record and tag, a cell the bytes that store its value (for a long value, its reference and every chunk in the long-value tree), and a clicked byte of a record or of a long value selects its cell. ([@Gear-I](https://github.com/Gear-I), [#212](https://github.com/kalink0/crush-forensics/pull/212), [#214](https://github.com/kalink0/crush-forensics/pull/214))
+- Added to ABX files -> Support for the tree's Show Hex pane over the file: an element, its tag, each attribute, its text and each `<map>` entry highlight the tokens they were decoded from, and a clicked byte selects its row. ([@Gear-I](https://github.com/Gear-I), [#216](https://github.com/kalink0/crush-forensics/pull/216))
+- Added to binary plists -> Support for the Tree Viewer's Show Hex pane on the trees of the stored structure (Decoded, unless it is a resolved NSKeyedArchiver archive, and Stored archive): a row highlights its object's bytes, a dictionary entry its key too, and a clicked byte selects its row. ([@Gear-I](https://github.com/Gear-I), [#220](https://github.com/kalink0/crush-forensics/pull/220))
+- Added to raw disk images -> Support for exFAT orphan entries (entry sets still in use that no live folder reaches), listed in `$Orphaned`.
+- Added to raw disk images -> Support for what the reader reports beyond the listing: per-file notes on the content (exFAT ValidDataLength and entry-set checks, FAT copies that disagree, APFS previous size, F2FS roll-forward log, NTFS records read despite a failed check, QNX6 blocks without a pointer), the volume's state after listing and its post-listing checks, and the reason a name's inode can't be read; YAFFS objects no listing reaches are listed in `$Unreached`.
+- Added to exports -> Support for exporting files and folders into a ZIP archive (right-click → **Export to ZIP…**, also for several entries in the tree or the search results), new or added to an existing one; a dialog sets the structure, the compression, an AES-256 password and splitting into parts. The archive holds only the exported files; lists beside it record the hashes, the renamed, replaced and unreadable files, the sources and where each entry's time comes from. ([@BrunoFischerGermany](https://github.com/BrunoFischerGermany), [#209](https://github.com/kalink0/crush-forensics/pull/209))
+
+### Changed
+
+- Bundled [qnxprobe](https://github.com/abrignoni/qnxprobe) updated to v1.88 (from v1.87). A deleted NTFS file whose clusters another deleted record also claims, and a deleted FAT32 file whose first cluster the entry no longer pins down, are listed as not recoverable instead of recovered.
+- A file flagged encrypted (fscrypt) on an ext4 or F2FS volume reads as its stored ciphertext through the end of its last block and says so; the volume's status counts such files.
+- A file whose block map or run list no longer reaches part of it is refused with that reason instead of as a file cut off by the end of the image.
+- A recoverable deleted FAT32, FAT16, FAT12 or exFAT file says its content is unverified instead of intact, as these filesystems don't record whether its clusters were reused.
+
+### Bug Fixes
+
+- A comment, processing instruction or entity reference in an XML or ABX file is shown in the tree as `#comment`, `?target` or `&name;` instead of an internal name with a memory address (`<cyfunction Comment at 0x…>`). ([@Gear-I](https://github.com/Gear-I), [#217](https://github.com/kalink0/crush-forensics/pull/217))
+- Type indexing no longer stays paused for the rest of the session when a window is closed right after scrolling a table in it.
+- An archive member named with `..` (or, on Windows, `\`, a drive or a root) can no longer write outside Crush's temp folder when it is opened as LevelDB, Unified Log or MMKV, or sent to Peach or Run Analyzer.
+- A folder export no longer loses files whose names are equal once made Windows-safe or differ only in case; they are numbered and listed in `crush-export-renames.txt`.
+- Saving a PDF attachment no longer suggests a path outside the chosen folder when the attachment's name holds `..`, `/`, `\` or `:`.
+- ATX textures from iOS 18 and 26 whose header gives an unlisted pixel-format pair next to the ASTC 4x4 GL format, or whose payload is stored in raster order, now decode instead of showing "image decode unavailable". ([@abrignoni](https://github.com/abrignoni), [#205](https://github.com/kalink0/crush-forensics/pull/205))
+
 ## v0.26.0 - 2026-11-23
 
 **Focus: Compute Hash for files and folders; cancelling opening, unlocking, exports and type indexing; iOS container folders by their identifier; KTX textures in more formats; bundled qnxprobe v1.87 and ewfprobe v0.17.3 add ASIF images, L01 SHA-1 verification and a stricter Verify Acquisition Hash.**

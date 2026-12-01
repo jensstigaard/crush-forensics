@@ -975,6 +975,10 @@ Ein anderes Verzeichnis auf der Festplatte ist sicherer.</translation>
         <translation>{selected_entries_count} Dateien an Peach senden</translation>
     </message>
     <message>
+        <source>Export {selected_items_count} selected entries to ZIP…</source>
+        <translation>{selected_items_count} ausgewählte Einträge als ZIP exportieren...</translation>
+    </message>
+    <message>
         <source>Compute Hash of {count} selected entries</source>
         <translation>Hash der {count} ausgewählten Einträge berechnen</translation>
     </message>
@@ -985,6 +989,10 @@ Ein anderes Verzeichnis auf der Festplatte ist sicherer.</translation>
     <message>
         <source>Export all {all_entries_count} results…</source>
         <translation>Alle {all_entries_count} Ergebnisse exportieren...</translation>
+    </message>
+    <message>
+        <source>Export all {all_entries_count} results to ZIP…</source>
+        <translation>Alle {all_entries_count} Ergebnisse als ZIP exportieren...</translation>
     </message>
     <message>
         <source>Open</source>
@@ -1109,6 +1117,10 @@ Ein anderes Verzeichnis auf der Festplatte ist sicherer.</translation>
     <message>
         <source>Export…</source>
         <translation>Exportieren...</translation>
+    </message>
+    <message>
+        <source>Export to ZIP…</source>
+        <translation>Als ZIP exportieren...</translation>
     </message>
     <message>
         <source>Unlock Volume…</source>
@@ -7034,6 +7046,10 @@ Da die Datei nicht sicher in den Arbeitsspeicher geladen werden kann, wird sie h
         <translation>(Datenträgerabbild)</translation>
     </message>
     <message>
+        <source>{path} could not be replaced ({reason}); is it open in another program? The archive and its lists were left as they were.</source>
+        <translation>{path} konnte nicht ersetzt werden ({reason}); ist die Datei in einem anderen Programm geöffnet? Das Archiv und seine Listen wurden unverändert gelassen.</translation>
+    </message>
+    <message>
         <source>Show open tabs</source>
         <translation>Offene Tabs anzeigen</translation>
     </message>
@@ -7378,6 +7394,30 @@ Da die Datei nicht sicher in den Arbeitsspeicher geladen werden kann, wird sie h
         <translation>Exportiere...</translation>
     </message>
     <message>
+        <source>The archive would be written into the folder of the open source {source}:
+{target}
+
+Write it there anyway?</source>
+        <translation>Das Archiv würde in den Ordner der geöffneten Quelle {source} geschrieben:
+{target}
+
+Trotzdem dort speichern?</translation>
+    </message>
+    <message>
+        <source>The archive would be written into the folder that holds the open source {source}:
+{target}
+
+Write it there anyway?</source>
+        <translation>Das Archiv würde in den Ordner geschrieben, in dem die geöffnete Quelle {source} liegt:
+{target}
+
+Trotzdem dort speichern?</translation>
+    </message>
+    <message>
+        <source>Add the export to this archive (its other entries are kept), or replace the archive with a new one?</source>
+        <translation>Den Export zu diesem Archiv hinzufügen (seine übrigen Einträge bleiben erhalten) oder das Archiv durch ein neues ersetzen?</translation>
+    </message>
+    <message>
         <source>Export filtered results to folder</source>
         <translation>Gefilterte Ergebnisse in einen Ordner exportieren</translation>
     </message>
@@ -7540,6 +7580,86 @@ Speicherort öffnen?</translation>
     <message>
         <source>not hashed: hashing was cancelled</source>
         <translation>nicht gehasht: Hashen wurde abgebrochen</translation>
+    </message>
+    <message>
+        <source>Export to ZIP archive</source>
+        <translation>In ZIP-Archiv exportieren</translation>
+    </message>
+    <message>
+        <source>{path} is a folder, not a ZIP archive.</source>
+        <translation>{path} ist ein Ordner, kein ZIP-Archiv.</translation>
+    </message>
+    <message>
+        <source>{path} already exists and is not a ZIP archive, so nothing can be added to it. Overwrite it with a new archive?</source>
+        <translation>{path} existiert bereits und ist kein ZIP-Archiv, daher kann nichts hinzugefügt werden. Mit einem neuen Archiv überschreiben?</translation>
+    </message>
+    <message>
+        <source>{path} already exists.</source>
+        <translation>{path} existiert bereits.</translation>
+    </message>
+    <message>
+        <source>Add to Archive</source>
+        <translation>Zum Archiv hinzufügen</translation>
+    </message>
+    <message>
+        <source>Replace Archive</source>
+        <translation>Archiv ersetzen</translation>
+    </message>
+    <message>
+        <source>A part of a split archive by that name is already there:
+{first}
+
+Replace it with the new archive&apos;s parts?</source>
+        <translation>Ein Teil eines geteilten Archivs mit diesem Namen ist bereits vorhanden:
+{first}
+
+Durch die Teile des neuen Archivs ersetzen?</translation>
+    </message>
+    <message>
+        <source>{n} parts of a split archive by that name are already there:
+{first} … {last}
+
+Replace them all with the new archive&apos;s parts?</source>
+        <translation>{n} Teile eines geteilten Archivs mit diesem Namen sind bereits vorhanden:
+{first} … {last}
+
+Alle durch die Teile des neuen Archivs ersetzen?</translation>
+    </message>
+    <message>
+        <source>… and {n} more</source>
+        <translation>… und {n} weitere</translation>
+    </message>
+    <message>
+        <source>1 entry is already in the archive:</source>
+        <translation>1 Eintrag ist bereits im Archiv:</translation>
+    </message>
+    <message>
+        <source>{n} entries are already in the archive:</source>
+        <translation>{n} Einträge sind bereits im Archiv:</translation>
+    </message>
+    <message>
+        <source>{names}
+
+Replace them (a folder with everything in it), or add the export beside them under a numbered name, e.g. &quot;name (2)&quot;?</source>
+        <translation>{names}
+
+Ersetzen (ein Ordner mit allem, was er enthält) oder den Export daneben unter einem nummerierten Namen einfügen, z. B. „name (2)“?</translation>
+    </message>
+    <message>
+        <source>Add Beside</source>
+        <translation>Daneben einfügen</translation>
+    </message>
+    <message>
+        <source>Exporting {n} entries…</source>
+        <translation>{n} Einträge werden exportiert...</translation>
+    </message>
+    <message>
+        <source>Export cancelled: {dest} was not written</source>
+        <translation>Export abgebrochen: {dest} wurde nicht geschrieben</translation>
+    </message>
+    <message>
+        <source>Export cancelled: {dest} was left unchanged</source>
+        <translation>Export abgebrochen: {dest} blieb unverändert</translation>
     </message>
     <message>
         <source>1 file could not be read and was not exported; it is listed with the reason in {name}.</source>
@@ -8394,8 +8514,16 @@ Wenn Sie &quot;Nein&quot; wählen, wird er stattdessen als normaler Ordner geöf
         <translation>Nicht geladene Begleitdateien</translation>
     </message>
     <message>
+        <source>Created</source>
+        <translation>Erstellt</translation>
+    </message>
+    <message>
         <source>Cycles</source>
         <translation>Zyklen</translation>
+    </message>
+    <message>
+        <source>Database state</source>
+        <translation>Datenbankzustand</translation>
     </message>
     <message>
         <source>Declared payload bytes</source>
@@ -8740,6 +8868,10 @@ Wenn Sie &quot;Nein&quot; wählen, wird er stattdessen als normaler Ordner geöf
     <message>
         <source>Parser support</source>
         <translation>Parser-Unterstützung</translation>
+    </message>
+    <message>
+        <source>Partly decoded</source>
+        <translation>Teilweise dekodiert</translation>
     </message>
     <message>
         <source>Past image end</source>
@@ -9939,6 +10071,11 @@ Wenn Sie &quot;Nein&quot; wählen, wird er stattdessen als normaler Ordner geöf
         <translation>ASTC 4x4 abgeleitet ({a}, {b})</translation>
     </message>
     <message>
+        <source>Inferred ASTC 4x4 ({a}, {b}) from GL internal format 0x{gl:04X}</source>
+        <comment>atx.pixel_format_gl_inferred_label</comment>
+        <translation>ASTC 4x4 abgeleitet ({a}, {b}) aus GL-Internal-Format 0x{gl:04X}</translation>
+    </message>
+    <message>
         <source>Unknown ({a}, {b})</source>
         <comment>atx.pixel_format_unknown</comment>
         <translation>Unbekannt ({a}, {b})</translation>
@@ -10007,6 +10144,11 @@ Wenn Sie &quot;Nein&quot; wählen, wird er stattdessen als normaler Ordner geöf
         <source>Heuristic — the file does not record it. Used: Morton X/Y {chosen} (seam score {chosen_score:.2f}); other candidate: Morton X/Y {other} (seam score {other_score:.2f}). Lower score = smaller brightness jumps at the 128-pixel macro-tile boundaries</source>
         <comment>atx.block_order_heuristic</comment>
         <translation>Heuristik — die Datei hält dies nicht fest. Verwendet: Morton X/Y {chosen} (Naht-Score {chosen_score:.2f}); anderer Kandidat: Morton X/Y {other} (Seam-Score {other_score:.2f}). Niedrigerer Score = kleinere Helligkeitssprünge an den Grenzen der 128-Pixel-Makrokacheln</translation>
+    </message>
+    <message>
+        <source>Raster order, derived from the payload size — the file does not record it: {size:,} B is one block per 4x4 pixels; 128-pixel macro tiles would need {tiled:,} B</source>
+        <comment>atx.block_order_raster</comment>
+        <translation>Rasterreihenfolge, abgeleitet aus der Nutzdatengröße — die Datei hält dies nicht fest: {size:,} B sind ein Block pro 4x4 Pixel; 128-Pixel-Makrokacheln bräuchten {tiled:,} B</translation>
     </message>
     <message>
         <source>as stored</source>
@@ -10294,6 +10436,16 @@ Wenn Sie &quot;Nein&quot; wählen, wird er stattdessen als normaler Ordner geöf
         <translation>{detail}</translation>
     </message>
     <message>
+        <source>No byte offsets for Show Hex: the object table can&apos;t be read ({detail})</source>
+        <comment>plist.offsets_unavailable</comment>
+        <translation>Keine Byte-Offsets für „Hex anzeigen“: Die Objekttabelle kann nicht gelesen werden ({detail})</translation>
+    </message>
+    <message>
+        <source>No byte offsets for Show Hex: the object table doesn&apos;t match the decoded value at {path}</source>
+        <comment>plist.offsets_mismatch</comment>
+        <translation>Keine Byte-Offsets für „Hex anzeigen“: Die Objekttabelle passt bei {path} nicht zum dekodierten Wert</translation>
+    </message>
+    <message>
         <source>plist (parse failed)</source>
         <comment>plist.format_parse_failed</comment>
         <translation>plist (Parsing-Fehler)</translation>
@@ -10422,6 +10574,21 @@ Wenn Sie &quot;Nein&quot; wählen, wird er stattdessen als normaler Ordner geöf
         <source>{detail}</source>
         <comment>abx.xml_failed</comment>
         <translation>{detail}</translation>
+    </message>
+    <message>
+        <source>No byte offsets for Show Hex: the reconstructed XML can&apos;t be parsed into a tree</source>
+        <comment>abx.offsets_unavailable</comment>
+        <translation>Keine Byte-Offsets für „Hex anzeigen“: Das rekonstruierte XML lässt sich nicht in einen Baum parsen</translation>
+    </message>
+    <message>
+        <source>No byte offsets for Show Hex: node {index:,} of the reconstructed XML is {parsed}, but the decoded file has {decoded} there</source>
+        <comment>abx.offsets_mismatch</comment>
+        <translation>Keine Byte-Offsets für „Hex anzeigen“: Knoten {index:,} des rekonstruierten XML ist {parsed}, die dekodierte Datei hat dort aber {decoded}</translation>
+    </message>
+    <message>
+        <source>No byte offsets for Show Hex: the reconstructed XML has {parsed:,} nodes, the decoded file {decoded:,}</source>
+        <comment>abx.offsets_count</comment>
+        <translation>Keine Byte-Offsets für „Hex anzeigen“: Das rekonstruierte XML hat {parsed:,} Knoten, die dekodierte Datei {decoded:,}</translation>
     </message>
     <message>
         <source>XML reconstruction failed; see right pane</source>
@@ -11504,6 +11671,221 @@ Wenn Sie &quot;Nein&quot; wählen, wird er stattdessen als normaler Ordner geöf
         <translation>Byte-Offsets für {found:,} von {total:,} Einträgen gefunden; „In Hex anzeigen“ ist nicht verfügbar</translation>
     </message>
     <message>
+        <source>Not an ESE database: no file header signature 0x89ABCDEF at offset 4</source>
+        <comment>ese.not_ese</comment>
+        <translation>Keine ESE-Datenbank: keine Signatur 0x89ABCDEF im Datei-Header an Offset 4</translation>
+    </message>
+    <message>
+        <source>The file header gives a page size of {size:,} B, which ESE does not use</source>
+        <comment>ese.bad_page_size</comment>
+        <translation>Der Datei-Header gibt eine Page-Größe von {size:,} B an, die ESE nicht verwendet</translation>
+    </message>
+    <message>
+        <source>ESE streaming file (.stm), not a database: its content is not decoded</source>
+        <comment>ese.streaming_file</comment>
+        <translation>ESE-Streaming-Datei (.stm), keine Datenbank: Der Inhalt wird nicht dekodiert</translation>
+    </message>
+    <message>
+        <source>The ESE database could not be read: {detail}</source>
+        <comment>ese.parse_failed</comment>
+        <translation>Die ESE-Datenbank konnte nicht gelesen werden: {detail}</translation>
+    </message>
+    <message>
+        <source>Page {page:,} is referenced but lies outside the file</source>
+        <comment>ese.page_out_of_range</comment>
+        <translation>Page {page:,} wird referenziert, liegt aber außerhalb der Datei</translation>
+    </message>
+    <message>
+        <source>Page {page:,}: its tag array points outside the page; the page is skipped (on a branch page, with the pages below it)</source>
+        <comment>ese.bad_page_tags</comment>
+        <translation>Page {page:,}: Das Tag-Array zeigt auf Stellen außerhalb der Page; die Page wird übersprungen (bei einer Branch-Page samt den Pages darunter)</translation>
+    </message>
+    <message>
+        <source>Page {page:,}, tag {tag}: the node&apos;s key sizes run past its data; the page is skipped (on a branch page, with the pages below it)</source>
+        <comment>ese.bad_node</comment>
+        <translation>Page {page:,}, Tag {tag}: Die Schlüsselgrößen des Knotens reichen über seine Daten hinaus; die Page wird übersprungen (bei einer Branch-Page samt den Pages darunter)</translation>
+    </message>
+    <message>
+        <source>Page {page:,}, tag {tag}: the branch node holds no child page number; the pages below it are skipped</source>
+        <comment>ese.bad_branch_node</comment>
+        <translation>Page {page:,}, Tag {tag}: Der Branch-Knoten enthält keine Child-Page-Nummer; die Pages darunter werden übersprungen</translation>
+    </message>
+    <message>
+        <source>Page {page:,}, tag {tag}: the record could not be decoded and is skipped ({detail})</source>
+        <comment>ese.record_failed</comment>
+        <translation>Page {page:,}, Tag {tag}: Der Datensatz konnte nicht dekodiert werden und wird übersprungen ({detail})</translation>
+    </message>
+    <message>
+        <source>Format revision 0x{revision:x} stores tagged columns in the layout used before Windows XP SP3, which is not supported: they are read with the current layout and may be wrong</source>
+        <comment>ese.old_format</comment>
+        <translation>Format-Revision 0x{revision:x} speichert Tagged Columns im Layout von vor Windows XP SP3, das nicht unterstützt wird: Die Tagged Columns werden mit dem aktuellen Layout gelesen und können falsch sein</translation>
+    </message>
+    <message>
+        <source>First {limit:,} rows shown for: {tables}</source>
+        <comment>ese.row_limit</comment>
+        <translation>Erste {limit:,} Zeilen angezeigt für: {tables}</translation>
+    </message>
+    <message>
+        <source>Page {page:,} is referenced a second time in the same B+-tree; not read again</source>
+        <comment>ese.page_loop</comment>
+        <translation>Page {page:,} wird im selben B+-Tree ein zweites Mal referenziert; nicht erneut gelesen</translation>
+    </message>
+    <message>
+        <source>The catalog gives no root page for table {table}</source>
+        <comment>ese.no_fdp</comment>
+        <translation>Der Katalog gibt für Tabelle {table} keine Root-Page an</translation>
+    </message>
+    <message>
+        <source>Table {table} is derived from template table {template}, which is not in the catalog: the template&apos;s columns are not decoded</source>
+        <comment>ese.template_missing</comment>
+        <translation>Tabelle {table} ist von der Template-Tabelle {template} abgeleitet, die nicht im Katalog steht: Die Spalten des Templates werden nicht dekodiert</translation>
+    </message>
+    <message>
+        <source>Table {table}: {problem}</source>
+        <comment>ese.table_problem</comment>
+        <translation>Tabelle {table}: {problem}</translation>
+    </message>
+    <message>
+        <source>DateTime value {value} is outside the range of dates that can be shown</source>
+        <comment>ese.date_out_of_range</comment>
+        <translation>DateTime-Wert {value} liegt außerhalb des darstellbaren Datumsbereichs</translation>
+    </message>
+    <message>
+        <source>A {type} value is only {size} B long</source>
+        <comment>ese.value_too_short</comment>
+        <translation>Ein {type}-Wert ist nur {size} B lang</translation>
+    </message>
+    <message>
+        <source>Text column with codepage {codepage}, which is not decoded</source>
+        <comment>ese.codepage_unsupported</comment>
+        <translation>Textspalte mit Codepage {codepage}, die nicht dekodiert wird</translation>
+    </message>
+    <message>
+        <source>Text is not valid in its declared codepage {codepage}: {detail}</source>
+        <comment>ese.text_decode_failed</comment>
+        <translation>Text ist in seiner deklarierten Codepage {codepage} nicht gültig: {detail}</translation>
+    </message>
+    <message>
+        <source>Text ends in {count} byte(s) that are not a complete character in codepage {codepage} ({hex}); shown up to them, all stored bytes kept</source>
+        <comment>ese.text_cut</comment>
+        <translation>Text endet auf {count} Byte(s), die in Codepage {codepage} kein vollständiges Zeichen sind ({hex}); bis davor angezeigt, alle gespeicherten Bytes erhalten</translation>
+    </message>
+    <message>
+        <source>Table {table}: {count:,} text value(s) end in an incomplete character and are shown up to it, e.g. {reason}</source>
+        <comment>ese.partly_decoded</comment>
+        <translation>Tabelle {table}: {count:,} Textwert(e) enden auf ein unvollständiges Zeichen und werden bis davor angezeigt, z. B. {reason}</translation>
+    </message>
+    <message>
+        <source>Compressed value could not be decompressed: {detail}</source>
+        <comment>ese.decompress_failed</comment>
+        <translation>Komprimierter Wert konnte nicht dekomprimiert werden: {detail}</translation>
+    </message>
+    <message>
+        <source>Value compressed with {scheme}, which is not supported</source>
+        <comment>ese.compression_unsupported</comment>
+        <translation>Wert mit {scheme} komprimiert, das nicht unterstützt wird</translation>
+    </message>
+    <message>
+        <source>Value was scrubbed (overwritten) by ESE; it holds no data</source>
+        <comment>ese.scrubbed</comment>
+        <translation>Wert wurde von ESE überschrieben (Scrubbing); er enthält keine Daten</translation>
+    </message>
+    <message>
+        <source>Value is encrypted by ESE; it is not decrypted</source>
+        <comment>ese.encrypted</comment>
+        <translation>Wert ist von ESE verschlüsselt; er wird nicht entschlüsselt</translation>
+    </message>
+    <message>
+        <source>Fixed column {column}: its catalog offset lies outside the record</source>
+        <comment>ese.fixed_out_of_record</comment>
+        <translation>Fixed Column {column}: Der Offset im Katalog liegt außerhalb des Datensatzes</translation>
+    </message>
+    <message>
+        <source>Tagged column id {id} is not in the catalog</source>
+        <comment>ese.unknown_column</comment>
+        <translation>Tagged Column mit ID {id} steht nicht im Katalog</translation>
+    </message>
+    <message>
+        <source>Multi-valued column {column}: the value list is cut off</source>
+        <comment>ese.bad_multi_value</comment>
+        <translation>Multi-Value-Spalte {column}: Die Werteliste ist abgeschnitten</translation>
+    </message>
+    <message>
+        <source>Text declared as codepage {codepage} (UTF-16) has an odd length of {size:,} B, so it is not UTF-16; the stored bytes are shown</source>
+        <comment>ese.text_odd_length</comment>
+        <translation>Text mit deklarierter Codepage {codepage} (UTF-16) hat eine ungerade Länge von {size:,} B und ist daher kein UTF-16; die gespeicherten Bytes werden angezeigt</translation>
+    </message>
+    <message>
+        <source>Long value reference of {size} B (expected 4 or 8)</source>
+        <comment>ese.bad_lv_reference</comment>
+        <translation>Long-Value-Verweis mit {size} B (erwartet 4 oder 8)</translation>
+    </message>
+    <message>
+        <source>Long value {lid} is not in the table&apos;s long-value tree</source>
+        <comment>ese.lv_missing</comment>
+        <translation>Long Value {lid} ist nicht im Long-Value-Tree der Tabelle</translation>
+    </message>
+    <message>
+        <source>Long value {lid}: its chunks are present but its root (total size) is not</source>
+        <comment>ese.lv_no_root</comment>
+        <translation>Long Value {lid}: Die Chunks sind vorhanden, die Root (Gesamtgröße) aber nicht</translation>
+    </message>
+    <message>
+        <source>Long value {lid}: no chunk before offset {offset:,}</source>
+        <comment>ese.lv_gap</comment>
+        <translation>Long Value {lid}: kein Chunk vor Offset {offset:,}</translation>
+    </message>
+    <message>
+        <source>Long value {lid}: its chunks give {actual:,} B, its root says {size:,} B</source>
+        <comment>ese.lv_size_mismatch</comment>
+        <translation>Long Value {lid}: Die Chunks ergeben {actual:,} B, die Root gibt {size:,} B an</translation>
+    </message>
+    <message>
+        <source>Table {table}: {count:,} value(s) shown as raw bytes, e.g. {reason}</source>
+        <comment>ese.not_decoded</comment>
+        <translation>Tabelle {table}: {count:,} Wert(e) als Rohbytes angezeigt, z. B. {reason}</translation>
+    </message>
+    <message>
+        <source>{count:,} record(s) are flagged deleted but still stored; shown with record state Deleted</source>
+        <comment>ese.deleted_records</comment>
+        <translation>{count:,} Datensätze sind als gelöscht markiert, aber noch gespeichert; angezeigt mit Record state Deleted</translation>
+    </message>
+    <message>
+        <source>Dirty shutdown: changes may still be only in the transaction logs (.log), which are not applied here</source>
+        <comment>ese.dirty_shutdown</comment>
+        <translation>Dirty Shutdown: Änderungen können noch nur in den Transaktionslogs (.log) stehen, die hier nicht angewendet werden</translation>
+    </message>
+    <message>
+        <source>Header times are the writing system&apos;s local time, without a time zone; DateTime columns are shown as stored (OLE Automation dates, time zone not recorded)</source>
+        <comment>ese.times_local</comment>
+        <translation>Zeiten im Header sind die Ortszeit des schreibenden Systems, ohne Zeitzone; DateTime-Spalten werden wie gespeichert angezeigt (OLE-Automation-Datumswerte, Zeitzone nicht vermerkt)</translation>
+    </message>
+    <message>
+        <source>Page checksums are not verified</source>
+        <comment>ese.checksums_not_verified</comment>
+        <translation>Page-Prüfsummen werden nicht geprüft</translation>
+    </message>
+    <message>
+        <source>The SQL copy of the tables could not be written: {detail}</source>
+        <comment>ese.sql_failed</comment>
+        <translation>Die SQL-Kopie der Tabellen konnte nicht geschrieben werden: {detail}</translation>
+    </message>
+    <message>
+        <source>{table}: not in the SQL copy ({reason}): SQL queries can&apos;t reach it, only the rows shown</source>
+        <comment>ese.sql_table_missing</comment>
+        <translation>{table}: nicht in der SQL-Kopie ({reason}): SQL-Abfragen erreichen sie nicht, nur die angezeigten Zeilen</translation>
+    </message>
+    <message>
+        <source>{count:,} columns, more than the {limit:,} SQLite allows</source>
+        <comment>ese.sql_too_many_columns</comment>
+        <translation>{count:,} Spalten, mehr als die {limit:,}, die SQLite erlaubt</translation>
+    </message>
+    <message>
+        <source>SQLite refused the table: {detail}</source>
+        <comment>ese.sql_create_failed</comment>
+        <translation>SQLite hat die Tabelle abgelehnt: {detail}</translation>
+    </message>
+    <message>
         <source>Not a recognized SEGB v1/v2 file</source>
         <comment>segb.unrecognized</comment>
         <translation>Keine erkannte SEGB-v1/v2-Datei</translation>
@@ -11532,6 +11914,131 @@ Wenn Sie &quot;Nein&quot; wählen, wird er stattdessen als normaler Ordner geöf
         <source>Reading stopped after {count:,} records: {detail}</source>
         <comment>segb.stream_failed</comment>
         <translation>Lesen nach {count:,} Datensätzen abgebrochen: {detail}</translation>
+    </message>
+    <message>
+        <source>its node (page {page}, tag {tag}) could not be read again</source>
+        <comment>locate.ese_node_unreadable</comment>
+        <translation>der Knoten des Datensatzes (Page {page}, Tag {tag}) konnte nicht erneut gelesen werden</translation>
+    </message>
+    <message>
+        <source>recovered, content unverified: nothing on the volume contradicts it, but the volume does not record whether its clusters were reused, so the content can be another file&apos;s</source>
+        <comment>entry.recovered_unverified</comment>
+        <translation>wiederhergestellt, Inhalt nicht verifiziert: Auf dem Volume widerspricht nichts, aber das Volume zeichnet nicht auf, ob die Cluster wiederverwendet wurden; der Inhalt kann zu einer anderen Datei gehören</translation>
+    </message>
+    <message>
+        <source>{path} (an orphaned folder: where it sat in the tree is not recorded)</source>
+        <comment>entry.orphan_folder</comment>
+        <translation>{path} (ein verwaister Ordner: wo er im Baum lag, ist nicht aufgezeichnet)</translation>
+    </message>
+    <message>
+        <source>(not named: no entry on the volume names the folder this entry is in)</source>
+        <comment>entry.orphan_folder_unnamed</comment>
+        <translation>(ohne Namen: kein Eintrag auf dem Volume benennt den Ordner, in dem dieser Eintrag liegt)</translation>
+    </message>
+    <message>
+        <source>{count} part(s) of the volume could not be read or failed a check while it was listed, first: {first}</source>
+        <comment>entry.raw_volume_damage</comment>
+        <translation>{count} Teil(e) des Volumes konnten beim Auflisten nicht gelesen werden oder haben eine Prüfung nicht bestanden, erster: {first}</translation>
+    </message>
+    <message>
+        <source>Filesystem reader note ({issue}): {detail}</source>
+        <comment>entry.raw_file_note</comment>
+        <translation>Hinweis des Dateisystem-Readers ({issue}): {detail}</translation>
+    </message>
+    <message>
+        <source>the reader&apos;s {check} for this file could not run, so what it reports is not known: {detail}</source>
+        <comment>entry.raw_file_note_failed</comment>
+        <translation>{check} des Readers für diese Datei konnte nicht laufen; was es meldet, ist daher nicht bekannt: {detail}</translation>
+    </message>
+    <message>
+        <source>the content past the file&apos;s ValidDataLength is read as zeros, not from its clusters (reader detail: {detail})</source>
+        <comment>entry.raw_note_past_valid_data</comment>
+        <translation>Der Inhalt hinter der ValidDataLength der Datei wird als Nullen gelesen, nicht aus ihren Clustern (Reader-Detail: {detail})</translation>
+    </message>
+    <message>
+        <source>the file&apos;s ValidDataLength is larger than its size, so the file is read to its size (reader detail: {detail})</source>
+        <comment>entry.raw_note_valid_data_damaged</comment>
+        <translation>Die ValidDataLength der Datei ist größer als ihre Größe; die Datei wird bis zu ihrer Größe gelesen (Reader-Detail: {detail})</translation>
+    </message>
+    <message>
+        <source>the file&apos;s directory entry set fails its checksum, so where its content is read from is not vouched for (reader detail: {detail})</source>
+        <comment>entry.raw_note_entry_set_checksum</comment>
+        <translation>Das Entry Set der Datei besteht seine Prüfsumme nicht; woher ihr Inhalt gelesen wird, ist daher nicht belegt (Reader-Detail: {detail})</translation>
+    </message>
+    <message>
+        <source>clusters the content is read from are marked free, so they can hold other data (reader detail: {detail})</source>
+        <comment>entry.raw_note_clusters_marked_free</comment>
+        <translation>Cluster, aus denen der Inhalt gelesen wird, sind als frei markiert und können andere Daten enthalten (Reader-Detail: {detail})</translation>
+    </message>
+    <message>
+        <source>the FAT copies disagree on the file&apos;s cluster chain; the content follows the table in use and may not be the file&apos;s from that point (reader detail: {detail})</source>
+        <comment>entry.raw_note_fat_copies_differ</comment>
+        <translation>Die FAT-Kopien widersprechen sich bei der Cluster-Kette der Datei; der Inhalt folgt der verwendeten Tabelle und gehört ab dieser Stelle womöglich nicht zur Datei (Reader-Detail: {detail})</translation>
+    </message>
+    <message>
+        <source>blocks with no pointer were read as zeros, which a sparse hole and a damaged pointer both look like (reader detail: {detail})</source>
+        <comment>entry.raw_note_no_pointer_zeros</comment>
+        <translation>Blöcke ohne Zeiger wurden als Nullen gelesen; so sehen ein Sparse-Bereich und ein beschädigter Zeiger gleichermaßen aus (Reader-Detail: {detail})</translation>
+    </message>
+    <message>
+        <source>the file is read at its previous size; bytes stored past it are not in the content shown (reader detail: {detail})</source>
+        <comment>entry.raw_note_previous_size</comment>
+        <translation>Die Datei wird mit ihrer früheren Größe gelesen; Bytes, die dahinter gespeichert sind, gehören nicht zum gezeigten Inhalt (Reader-Detail: {detail})</translation>
+    </message>
+    <message>
+        <source>the content comes in part from the roll-forward log written after the last checkpoint (reader detail: {detail})</source>
+        <comment>entry.raw_note_roll_forward</comment>
+        <translation>Der Inhalt stammt teilweise aus dem Roll-forward-Log, das nach dem letzten Checkpoint geschrieben wurde (Reader-Detail: {detail})</translation>
+    </message>
+    <message>
+        <source>the inode counts more blocks than its map reaches, so the content can hold zeros or other bytes where those blocks belonged (reader detail: {detail})</source>
+        <comment>entry.raw_note_blocks_unreached</comment>
+        <translation>Der Inode zählt mehr Blöcke, als seine Block-Map erreicht; der Inhalt kann dort, wo diese Blöcke hingehörten, Nullen oder fremde Bytes enthalten (Reader-Detail: {detail})</translation>
+    </message>
+    <message>
+        <source>the file&apos;s MFT record failed its update sequence check and was read as it stands (reader detail: {detail})</source>
+        <comment>entry.raw_note_record_torn</comment>
+        <translation>Der MFT-Record der Datei hat die Update-Sequence-Prüfung nicht bestanden und wurde so gelesen, wie er vorliegt (Reader-Detail: {detail})</translation>
+    </message>
+    <message>
+        <source>a link (junction or symbolic link); its stored target and times are in the reader detail: {detail}</source>
+        <comment>entry.raw_note_link</comment>
+        <translation>ein Link (Junction oder symbolischer Link); gespeichertes Ziel und Zeiten stehen im Reader-Detail: {detail}</translation>
+    </message>
+    <message>
+        <source>not reached from the root folder and not read: {detail}</source>
+        <comment>entry.raw_unreached</comment>
+        <translation>vom Root-Ordner aus nicht erreicht und nicht gelesen: {detail}</translation>
+    </message>
+    <message>
+        <source>{count} entry(ies) the reader found are not reached from the root folder and are listed in $Unreached, without content</source>
+        <comment>entry.raw_unreached_count</comment>
+        <translation>{count} Eintrag/Einträge, die der Reader gefunden hat, sind vom Root-Ordner aus nicht erreicht und stehen ohne Inhalt in $Unreached</translation>
+    </message>
+    <message>
+        <source>Filesystem reader note after listing: {detail}</source>
+        <comment>entry.raw_volume_state</comment>
+        <translation>Hinweis des Dateisystem-Readers nach dem Auflisten: {detail}</translation>
+    </message>
+    <message>
+        <source>Not read, found while listing: {detail}</source>
+        <comment>entry.raw_volume_not_read</comment>
+        <translation>Nicht gelesen, beim Auflisten festgestellt: {detail}</translation>
+    </message>
+    <message>
+        <source>the reader&apos;s {check} after listing could not run, so what it checks is not known: {detail}</source>
+        <comment>entry.raw_volume_check_failed</comment>
+        <translation>{check} des Readers nach dem Auflisten konnte nicht laufen; was es prüft, ist daher nicht bekannt: {detail}</translation>
+    </message>
+    <message>
+        <source>{count} file(s) are flagged encrypted (fscrypt) and are shown as the stored ciphertext, not decrypted</source>
+        <comment>entry.raw_encrypted_files</comment>
+        <translation>{count} Datei(en) sind als verschlüsselt (fscrypt) gekennzeichnet und werden als gespeicherter Chiffretext angezeigt, nicht entschlüsselt</translation>
+    </message>
+    <message>
+        <source>flagged encrypted (fscrypt) and not decrypted: the content is the stored ciphertext, which can run past the recorded size to the end of its last block</source>
+        <comment>entry.raw_encrypted_as_stored</comment>
+        <translation>als verschlüsselt (fscrypt) gekennzeichnet und nicht entschlüsselt: Der Inhalt ist der gespeicherte Chiffretext, der über die aufgezeichnete Größe hinaus bis zum Ende seines letzten Blocks reichen kann</translation>
     </message>
     <message>
         <source>PNG eXIf chunk not checked yet; tEXt chunks are shown under PNG text, zTXt and iTXt chunks are not read</source>
@@ -12954,6 +13461,11 @@ Wenn Sie &quot;Nein&quot; wählen, wird er stattdessen als normaler Ordner geöf
         <translation>nicht wiederherstellbar: {detail}</translation>
     </message>
     <message>
+        <source>size not recorded: the record&apos;s data attribute is in an extension record that was not read, so the 0 bytes shown are not the file&apos;s size</source>
+        <comment>entry.recovered_size_unknown</comment>
+        <translation>Größe nicht aufgezeichnet: Das Datenattribut des Datensatzes liegt in einem Extension Record, der nicht gelesen wurde; die angezeigten 0 Bytes sind nicht die Größe der Datei</translation>
+    </message>
+    <message>
         <source>recovery note: {detail}</source>
         <comment>entry.recovery_note</comment>
         <translation>Hinweis zur Wiederherstellung: {detail}</translation>
@@ -13002,11 +13514,6 @@ Wenn Sie &quot;Nein&quot; wählen, wird er stattdessen als normaler Ordner geöf
         <source>image volume {image}: not read (missing, or marked as not to be read); its bytes are read from another copy or rebuilt from parity</source>
         <comment>entry.raw_lvm_raid_image_missing</comment>
         <translation>Image-Volume {image}: nicht gelesen (fehlt oder ist als nicht zu lesen markiert); seine Bytes werden aus einer anderen Kopie gelesen oder aus der Parität rekonstruiert</translation>
-    </message>
-    <message>
-        <source>{count} damaged structure(s) recorded and skipped while the volume was listed, first: {first}</source>
-        <comment>entry.raw_volume_damage</comment>
-        <translation>{count} beschädigte Struktur(en) beim Auflisten des Volumes erfasst und übersprungen, erste: {first}</translation>
     </message>
     <message>
         <source>{count} file(s) recorded as damage while the volume was listed, and listed as stored, first: {first}</source>
@@ -15349,6 +15856,133 @@ Gesamt: {total:.2f} s</translation>
     <message>
         <source>Some texts on this page are not translated yet and are shown in the English original.</source>
         <translation>Einige Texte auf dieser Seite sind noch nicht übersetzt und werden im englischen Original angezeigt.</translation>
+    </message>
+</context>
+<context>
+    <name>ZipExportDialog</name>
+    <message>
+        <source>Export to ZIP archive</source>
+        <translation>In ZIP-Archiv exportieren</translation>
+    </message>
+    <message>
+        <source>Full path of the archive, e.g. chosen with Browse…</source>
+        <translation>Vollständiger Pfad des Archivs, z. B. über Durchsuchen... gewählt</translation>
+    </message>
+    <message>
+        <source>Browse…</source>
+        <translation>Durchsuchen...</translation>
+    </message>
+    <message>
+        <source>Deflate (standard, opens everywhere)</source>
+        <translation>Deflate (Standard, überall lesbar)</translation>
+    </message>
+    <message>
+        <source>No compression (store)</source>
+        <translation>Ohne Kompression (nur speichern)</translation>
+    </message>
+    <message>
+        <source>BZIP2 (smaller; not in Windows Explorer)</source>
+        <translation>BZIP2 (kleiner; nicht im Windows-Explorer)</translation>
+    </message>
+    <message>
+        <source>LZMA (smallest; not in Windows Explorer)</source>
+        <translation>LZMA (am kleinsten; nicht im Windows-Explorer)</translation>
+    </message>
+    <message>
+        <source>Level:</source>
+        <translation>Stufe:</translation>
+    </message>
+    <message>
+        <source>1 = fastest, 9 = smallest</source>
+        <translation>1 = am schnellsten, 9 = am kleinsten</translation>
+    </message>
+    <message>
+        <source>Encrypt with a password (AES-256)</source>
+        <translation>Mit Passwort verschlüsseln (AES-256)</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>Passwort</translation>
+    </message>
+    <message>
+        <source>Repeat password</source>
+        <translation>Passwort wiederholen</translation>
+    </message>
+    <message>
+        <source>The contents are encrypted, not the names of files and folders. Opens in 7-Zip, WinRAR, WinZip and others; Windows Explorer can&apos;t reliably open AES-encrypted ZIP archives.</source>
+        <translation>Verschlüsselt werden die Inhalte, nicht die Namen der Dateien und Ordner. Öffnen mit 7-Zip, WinRAR, WinZip u. a.; der Windows-Explorer kann AES-verschlüsselte ZIP-Archive nicht zuverlässig öffnen.</translation>
+    </message>
+    <message>
+        <source>Split into parts of</source>
+        <translation>In Teile aufteilen zu je</translation>
+    </message>
+    <message>
+        <source>Parts are named {name}.001, .002 …, cut byte for byte (1 MB = 1,000,000 bytes). 7-Zip opens .001 directly; other tools need the parts joined first (copy /b, cat). A later export can replace a split archive, but not add to it.</source>
+        <translation>Die Teile heißen {name}.001, .002 … und sind Byte für Byte zerschnitten (1 MB = 1.000.000 Bytes). 7-Zip öffnet .001 direkt; andere Programme brauchen die Teile zuerst zusammengefügt (copy /b, cat). Ein späterer Export kann ein geteiltes Archiv ersetzen, aber nichts hinzufügen.</translation>
+    </message>
+    <message>
+        <source>Structure in the archive</source>
+        <translation>Struktur im Archiv</translation>
+    </message>
+    <message>
+        <source>Only the file or folder itself, at the top</source>
+        <translation>Nur die Datei bzw. der Ordner selbst, oben im Archiv</translation>
+    </message>
+    <message>
+        <source>With its source path (the folders above it)</source>
+        <translation>Mit Quellpfad (die Ordner darüber)</translation>
+    </message>
+    <message>
+        <source>Folder contents in their folder structure</source>
+        <translation>Ordnerinhalt in seiner Ordnerstruktur</translation>
+    </message>
+    <message>
+        <source>All files of a folder in one folder (same names numbered)</source>
+        <translation>Alle Dateien eines Ordners in einen Ordner (gleiche Namen nummeriert)</translation>
+    </message>
+    <message>
+        <source>Archive:</source>
+        <translation>Archiv:</translation>
+    </message>
+    <message>
+        <source>Compression:</source>
+        <translation>Kompression:</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Exportieren</translation>
+    </message>
+    <message>
+        <source>file</source>
+        <translation>Datei</translation>
+    </message>
+    <message>
+        <source>subfolder</source>
+        <translation>Unterordner</translation>
+    </message>
+    <message>
+        <source>For example: {path}</source>
+        <translation>Zum Beispiel: {path}</translation>
+    </message>
+    <message>
+        <source>ZIP archives (*.zip)</source>
+        <translation>ZIP-Archive (*.zip)</translation>
+    </message>
+    <message>
+        <source>Enter the archive&apos;s full path, or choose where it goes with Browse…</source>
+        <translation>Geben Sie den vollständigen Pfad des Archivs ein oder wählen Sie über Durchsuchen..., wohin es gespeichert wird.</translation>
+    </message>
+    <message>
+        <source>The folder {folder} doesn&apos;t exist.</source>
+        <translation>Der Ordner {folder} existiert nicht.</translation>
+    </message>
+    <message>
+        <source>Enter a password.</source>
+        <translation>Geben Sie ein Passwort ein.</translation>
+    </message>
+    <message>
+        <source>The passwords don&apos;t match.</source>
+        <translation>Die Passwörter stimmen nicht überein.</translation>
     </message>
 </context>
 <context>
